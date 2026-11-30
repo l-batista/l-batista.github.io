@@ -350,19 +350,19 @@ const S1 = {
     { key:'commit', label:'Commit', caption:'Meeting room 2A, wrapping up', bg:'room', opts:{ commit:true }, desc:'The conversation is wrapping up in the meeting room. Your manager may be working toward next steps.' }
   ],
   variants:[
-    { id:'A', label:'Caring for a parent after surgery',
+    { id:'A', label:'Caring for a parent after surgery', revealRx:/\b(surgery|caregiver|caring for|my (mom|mother)|physical therapy|hip)\b/i,
       hint:'There is "family stuff" going on at home. You can say that much, but no details yet.',
       full:'Your mother had hip surgery five weeks ago and you are her main caregiver. You drive her to physical therapy twice a week and you are not sleeping well. You were embarrassed to ask for flexibility.',
       unrevealed:"Kwame's mother had hip surgery five weeks ago and he has become her main caregiver, driving her to therapy and sleeping poorly. He was embarrassed to ask for flexibility.",
       needs:'a few weeks of flexible hours or adjusted deadlines',
       mock:{ guarded:"I'd rather not get into it. I'll fix the errors.", neutral:"It's been a lot lately. I'm handling it.", hint:"Honestly, there's some family stuff going on at home.", full:"My mom had surgery a few weeks ago. I'm driving her to therapy and I'm not sleeping much. I didn't want to ask for special treatment.", plan:"That would really help. Maybe shifting the Henderson follow-ups by a week?" } },
-    { id:'B', label:'Burned out from absorbing a departed teammate\'s work',
+    { id:'B', label:'Burned out from absorbing a departed teammate\'s work', revealRx:/\b(tom[aá]s|his (two )?accounts|covering (his|for)|until (10|ten)|two accounts)\b/i,
       hint:'The workload has been heavy lately. You can say that much, but not how heavy or why.',
       full:'Since Tomás left the team two months ago, you quietly took over his two client accounts on top of your own. You have been working until 10 PM most nights and you are exhausted, but you did not want to complain.',
       unrevealed:"When Tomás left two months ago, Kwame quietly took over his two client accounts on top of his own. He has been working until 10 PM most nights and is exhausted, but didn't want to complain.",
       needs:'help redistributing the extra accounts',
       mock:{ guarded:"It's fine. I'll get it done.", neutral:"It's been a busy stretch, that's all.", hint:"The workload's been heavier than usual lately.", full:"Since Tomás left I've been covering his two accounts too. I'm here until ten most nights. I didn't want it to sound like complaining.", plan:"If someone could take one of those accounts, I could get back on track." } },
-    { id:'C', label:'Conflicting priorities from a new stakeholder',
+    { id:'C', label:'Conflicting priorities from a new stakeholder', revealRx:/\b(ren[eé]e|okafor|vp|from sales|urgent requests?)\b/i,
       hint:'Priorities have been "a bit messy" lately. You can say that much, but not who or why.',
       full:'A new VP in Sales, Renée Okafor, has been sending you urgent ad hoc requests directly and telling you they come first. You did not know if you were allowed to push back, so the client reports slipped.',
       unrevealed:'A new Sales VP, Renée Okafor, has been sending Kwame urgent requests directly and telling him they come first. He didn\'t know whether he could push back, so the client reports slipped.',
@@ -401,7 +401,7 @@ const S2 = {
   situation:'Priya, a strong analyst two years in, wants a promotion to Senior that she is not ready for yet, mainly because she has not led stakeholder meetings.',
   revealPhrase:'what is really behind her push for promotion',
   vague:'"I just feel ready" or "my work speaks for itself"', guardedMood:'frustrated and a little defensive',
-  keyMove:{ rx:/\b(stakeholder|lead(ing)? (the |a )?(meeting|readout|presentation)|present(ing|ation)?|the gap|not (quite |yet )?ready|criteria|expectations?|what senior (looks like|requires|means))\b/i, miss:'You never named the gap to Senior honestly, such as leading stakeholder meetings (Reality).' },
+  keyMove:{ rx:/\b(stakeholder|lead(ing)? (the |a )?(meeting|readout|presentation)|present(ing|ation)?|the gap|not (quite |yet )?ready|criteria|expectations?|what senior (looks like|requires|means))\b/i, byEither:true, miss:'The gap to Senior never got named, by you or by Priya, such as leading stakeholder meetings (Reality).' },
   opening:'Hey, do you have a minute? I wanted to ask where things stand on the Senior role.',
   start:{ standard:{trust:45, openness:45}, challenging:{trust:30, openness:25} },
   known:'You asked your manager to support your promotion to Senior Analyst. Your analysis is strong and you got an Exceeds rating last cycle, so you feel ready.',
@@ -411,19 +411,19 @@ const S2 = {
     { key:'commit', label:'Commit', caption:'Meeting room 4B, wrapping up', bg:'room', opts:{ commit:true, board:'Development plan' }, desc:'The conversation is wrapping up. Your manager may be working toward next steps.' }
   ],
   variants:[
-    { id:'A', label:'Feels passed over after a peer\'s promotion and is quietly interviewing',
+    { id:'A', label:'Feels passed over after a peer\'s promotion and is quietly interviewing', revealRx:/\b(interview\w*|another company|other (company|offer)|looking (elsewhere|around)|other opportunities)\b/i,
       hint:'You feel it was unfair that Ana was promoted before you. You can say that much.',
       full:'You have had two interviews at another company in the last month because you felt passed over when Ana was promoted. You would rather stay if you saw a real path here.',
       unrevealed:'Priya has had two interviews elsewhere this month because she felt passed over when Ana was promoted. She would rather stay if she saw a real path at Halvern.',
       needs:'a concrete promotion plan with milestones and a date to revisit it',
       mock:{ guarded:"I just want to know if it's happening or not.", neutral:"I think my work speaks for itself.", hint:"Honestly, it stung when Ana got promoted and I didn't.", full:"I'll be honest, I've talked to another company. I'd rather stay, but I need to see a real path here.", plan:"If I could lead the next client readout, that would be a real start." } },
-    { id:'B', label:'Doesn\'t know what Senior actually requires',
+    { id:'B', label:'Doesn\'t know what Senior actually requires', revealRx:/\b(criteria|nobody.{0,30}(told|explained)|no one.{0,30}(told|explained|walked)|working on the wrong things)\b/i,
       hint:'You are not totally sure what the Senior level expects beyond doing great analysis. You can admit you are a bit unsure.',
       full:'Nobody has ever explained the Senior criteria to you. You assumed great analysis was enough, and you feel embarrassed that you might have been working on the wrong things.',
       unrevealed:'Nobody had ever explained the Senior criteria to Priya. She assumed great analysis was enough and was embarrassed that she might have been focusing on the wrong things.',
       needs:'a clear explanation of the Senior criteria and a chance to practice leading a stakeholder meeting',
       mock:{ guarded:"I've done everything that's been asked of me.", neutral:"I feel like I'm ready.", hint:"To be honest, I'm not totally sure what Senior looks like beyond great analysis.", full:"No one's ever walked me through the Senior criteria. I thought the analysis was what counted.", plan:"Could I run the stakeholder part of the next project, with you there as backup?" } },
-    { id:'C', label:'Wants to move toward a product role',
+    { id:'C', label:'Wants to move toward a product role', revealRx:/\b(product (management|role|track|path|team role|manager role)|move (into|to|toward) product|become a product manager|be a product manager|what i really want is product)\b/i,
       hint:'You are not sure the Senior Analyst path is what you want long term. You can hint at that.',
       full:'What you really want is to move into a product management role. You pushed for Senior because it felt like the only way up, and you were nervous to say you want something different.',
       unrevealed:'Priya really wants to move into product management. She pushed for Senior because it felt like the only way up and was nervous to say she wants something different.',
@@ -470,19 +470,19 @@ const S3 = {
     { key:'commit', label:'Commit', caption:'Lounge, 4:45 PM', bg:'lounge', opts:{ late:true }, desc:'It is late afternoon and the conversation is wrapping up. Your manager may be working toward next steps.' }
   ],
   variants:[
-    { id:'A', label:'Bored with repetitive work and wants to mentor',
+    { id:'A', label:'Bored with repetitive work and wants to mentor', revealRx:/\b(mentor\w*|new hires|architecture|bored|for a year)\b/i,
       hint:'Your work has felt a bit repetitive lately. You can say that much.',
       full:'You have been doing the same kind of maintenance work for a year and you are bored. What would energize you is mentoring the two new hires and having a say in architecture decisions. The migration felt like more of the same.',
       unrevealed:'Hiroshi has done the same maintenance work for a year and is bored. Mentoring the two new hires and having a say in architecture would re-energize him; the migration felt like more of the same.',
       needs:'a mentoring role for the new hires and a seat in architecture reviews',
       mock:{ guarded:"It's fine. Just busy.", neutral:"Nothing major. Same as usual.", hint:"Honestly, the work's gotten a bit repetitive.", full:"I've been doing the same maintenance work for a year. I'd love to mentor the new hires and have more say in architecture.", plan:"If I could take on the two new hires, I think I'd actually look forward to Mondays again." } },
-    { id:'B', label:'Friction with a new architecture lead he hasn\'t raised',
+    { id:'B', label:'Friction with a new architecture lead he hasn\'t raised', revealRx:/\b(daniel|okoye|overrul\w*|architecture lead)\b/i,
       hint:'Some recent changes on the team have been frustrating. You can say that much, but do not name anyone.',
       full:'Since Daniel Okoye became the architecture lead, he has overruled your design proposals twice without discussion. You stopped speaking up in meetings and declined the migration because Daniel would be overseeing it.',
       unrevealed:'Since Daniel Okoye became architecture lead, he has overruled Hiroshi\'s designs twice without discussion. Hiroshi stopped speaking up and declined the migration because Daniel would oversee it.',
       needs:'a way to raise the design disagreements, possibly with the manager helping facilitate',
       mock:{ guarded:"I'd rather not get into team stuff.", neutral:"I've just been keeping my head down.", hint:"Some of the recent changes on the team have been frustrating.", full:"Daniel's overruled my designs twice without any discussion. I stopped bothering to speak up.", plan:"If we could have a design review with you in the room, I'd be willing to try again." } },
-    { id:'C', label:'Weighing a startup offer',
+    { id:'C', label:'Weighing a startup offer', revealRx:/\b(startup|start-up|founding|an offer|job offer)\b/i,
       hint:'You have been thinking about what is next in your career. You can say that much.',
       full:'A former colleague offered you a founding engineer role at a startup. You have not decided. You declined the migration because you did not want to commit to a nine-month project if you might leave.',
       unrevealed:'A former colleague offered Hiroshi a founding engineer role at a startup. He has not decided, and declined the migration because he did not want to commit to nine months if he might leave.',
@@ -530,19 +530,19 @@ const S4 = {
     { key:'commit', label:'Commit', caption:'Valeria\'s office, wrapping up', bg:'office', opts:{ late:true }, desc:'The conversation is wrapping up in your office. Your manager may be working toward next steps.' }
   ],
   variants:[
-    { id:'A', label:'Pressure to show leadership after the reorg',
+    { id:'A', label:'Pressure to show leadership after the reorg', revealRx:/\b(own the room|my (new )?director|look like a leader|too literally)\b/i,
       hint:'Since the reorg you have felt pressure to prove yourself. You can say that much.',
       full:'After the reorg, your new director told you she wants to see you "own the room". You have been pushing hard in meetings to look like a leader, and you did not realize it was coming across as talking over people.',
       unrevealed:'After the reorg, Valeria\'s new director told her to "own the room". She has been pushing hard in meetings to look like a leader and did not realize it came across as talking over people.',
       needs:'a clearer picture of what good meeting leadership looks like, such as facilitating instead of driving',
       mock:{ guarded:"I'm just trying to keep things moving. Someone has to.", neutral:"I didn't realize it was coming across that way.", hint:"Since the reorg, I've felt like I need to prove myself.", full:"My new director told me to own the room. I guess I took that too literally.", plan:"Maybe I try facilitating the next one, and make sure everyone gets their say before I jump in." } },
-    { id:'B', label:'Covering for a struggling teammate',
+    { id:'B', label:'Covering for a struggling teammate', revealRx:/\b(wei.{0,40}(behind|struggl\w*)|covering for (him|wei)|protect(ing)? (him|wei))\b/i,
       hint:'Some teammates are stretched thin right now. You can say that much.',
       full:'Wei is behind on his workstream and struggling. You have been finishing his points and steering meetings to protect him and the timeline, without telling anyone.',
       unrevealed:'Wei is behind on his workstream and struggling. Valeria has been finishing his points and steering meetings to protect him and the timeline, without telling anyone.',
       needs:'support for Wei and a way to raise the timeline risk openly',
       mock:{ guarded:"I'm just making sure the meeting gets somewhere.", neutral:"I didn't think it was a big deal.", hint:"Some people on the team are really stretched right now.", full:"Wei's behind and struggling. I've been covering for him so the timeline doesn't slip.", plan:"If we could get Wei some help, I wouldn't feel like I have to jump in for him." } },
-    { id:'C', label:'Anxious about a deadline and rushing discussions',
+    { id:'C', label:'Anxious about a deadline and rushing discussions', revealRx:/\b(land on me|on me if|it'?s on me|scared|afraid)\b/i,
       hint:'You are worried about the Q1 launch timeline. You can say that much.',
       full:'You are scared the Q1 client launch will slip and that it would land on you. You rush discussions and cut people off because every meeting feels like lost time.',
       unrevealed:'Valeria is scared the Q1 client launch will slip and land on her. She rushes discussions and cuts people off because every meeting feels like lost time.',
@@ -587,9 +587,9 @@ const RX = {
   empathy:/\b(sounds (like|hard|tough|difficult|stressful|exhausting|rough)|that must|i (can )?(understand|imagine) (how|why|that'?s|that must|it'?s|this is|what)|i (completely |totally |really )?understand\b(?!\s+(that )?you (missed|didn'?t|haven'?t|were late))|i can see (how|why|that)|i appreciate|thank(s| you) for (sharing|telling|being|trusting|opening)|i'?m (so |really )?sorry|that'?s a lot|not like you|i hear you|makes sense|that'?s (hard|tough|really hard|understandable|completely understandable|fair)|no wonder|i'?m glad you (told|shared|said)|we want you to feel|(mentally|physically|emotionally) (and (physically|mentally|emotionally) )?(taxing|draining|exhausting))/i,
   reflection:/\b(what i'?m hearing|so i'?m hearing|i'?m hearing (that|you)|it sounds like|sounds like you|so you'?re (saying|feeling|putting|telling|working|covering|doing)|so you'?ve been|if i understand|you mentioned|you said|you'?ve said|i know you'?ve said|so it'?s been|let me make sure|so what you'?re saying)\b/i,
   options:/\b(what (ideas|options)|what (could|would|might) help|what do you think (we|you) (could|should|can)|how (could|might|can) we|what would make|what support|what do you need|how can i (help|support)|what would you (suggest|propose|like to do)|any ideas|what would be helpful|anything i can do|come up with (a plan|ideas|something|options)( together)?|figure (this|it) out together|work (on|through) (this|it) together|plan together|what would work for you|how do you want to)\b/i,
-  advice:/\b((?<!\b(like|feel|feeling|that|if|when|because|why) )(you need to|you should|you have to|you must)|i need you to|i want you to|you'?ve got to|you got to|make sure you|here'?s what (i want|you|we need)|just (do|try|work|focus|get|stay)|try to be|you ought to|have you tried|i'?d suggest (you|that you)|my suggestion is|what you should do)\b/i,
+  advice:/\b((?<!\b(like|feel|feeling|that|if|when|because|why|think|believe|feel that|whether) )(you need to|you should|you have to|you must)|i need you to|i want you to|you'?ve got to|you got to|make sure you|here'?s what (i want|you|we need)|just (do|try|work|focus|get|stay)|try to be|you ought to|have you tried|i'?d suggest (you|that you)|my suggestion is|what you should do)\b/i,
   nextStep:/\b(by (monday|tuesday|wednesday|thursday|friday|next week|end of)|let'?s check in|check in (again|next|on|in|with you (next|again|on|in))|check back|follow up|follow-up|next week|let'?s (plan|agree|meet|set|try|revisit|regroup|talk|connect|sync|reconnect|touch base|schedule)|(meet|talk|connect|sync|reconnect|circle back|regroup|check in) (again |back )?(next|in (a|one|two|three|a few|a couple of) (days|weeks)|on (monday|tuesday|wednesday|thursday|friday)|by|at the end|later this)|(next|this coming) (monday|tuesday|wednesday|thursday|friday)|circle back|set up (a |some )?time|schedule (a|some|time)|in (a|one|two|three|a couple of|a few) (days|weeks)|end of (the )?(week|month)|starting (tomorrow|monday|next week)|action items?|the plan is|so the plan|our plan|plan going forward|next step|touch base|revisit|so we'?ll|so we will|what will you|when (should|can|could) we|in two weeks|in a week|i'?ll (talk|speak|reach out|follow up|move|reassign|take|set up|schedule|loop in))\b/i,
-  goal:/\b(my goal|the goal|goal for|hope to|get out of (this|today)|wanted to (check in|talk|understand|see how)|the reason i (wanted|asked)|what would make (this|today) useful|the purpose|(some |a bit of )?feedback|share (something|what) i (noticed|observed|saw)|i'?d like to (talk|share|give) (about|you|with)|i want(ed)? to (share|give|talk about))\b/i,
+  goal:/\b(my goal|the goal|goal for|hope to|get out of (this|today)|wanted to (check in|talk|understand|see how)|the reason i (wanted|asked)|what would make (this|today) useful|the purpose|what are you hoping|what do you hope|what would you like to (get|come) out|what you think it means|what (does|would) [^.?]{0,40} mean to you|(some |a bit of )?feedback|share (something|what) i (noticed|observed|saw)|i'?d like to (talk|share|give) (about|you|with)|i want(ed)? to (share|give|talk about))\b/i,
   blame:/\b(careless|lazy|sloppy|unacceptable|not good enough|you always|you never|you'?re always|you are always|disappoint\w*|why (didn'?t|can'?t|couldn'?t|haven'?t|won'?t) you|what'?s wrong with you|no excuse|excuses|get it together|unprofessional|your attitude|dropping the ball|dropped the ball|letting (me|us|the team) down)\b/i,
   threat:/\b(hr|human resources|pip|performance improvement plan|written warning|write you up|(be|get|getting) fired|fire you|terminat(e|ed|ion)|let you go(?! (early|home))|consequences (for you|if)|there will be consequences|last chance|your job is (at risk|on the line|in danger)|on notice|disciplinary|formal process)\b/i,
   threatNeg:/\b(not|won'?t|isn'?t|no|never|nothing to do with)\b[^.?!]{0,30}\b(hr|human resources|formal|disciplin\w*|pip|performance improvement|warning|fired|your job)\b/i,
@@ -621,6 +621,8 @@ function ruleTags(text, turn){
   if (!/[.!?]/.test(t) && /(?<!\b(what|how|why|where|when|which|who|plan|thing|point|idea|problem|issue|that|it|this|i|we|they)\s)\b(do|did|does|are|is|was|were|have|has|can|could|would|will)\s+(you|we|there)\b/i.test(t)) tags.add('closed_question');
   // asking permission to give feedback is good practice, not a closed-question miss
   if (/\b(can|may|could) i (share|give|offer|tell)|\b(is|would) (now|this) (be )?a good time\b/i.test(t)) tags.delete('closed_question');
+  if (/\b(in your own words|what you think|how you see|your (take|view|perspective) on|start by (you )?telling me)\b/i.test(t)) tags.add('open_question');
+  if (/\b(is there )?anything else\b/i.test(t)){ tags.add('open_question'); tags.delete('closed_question'); }
   if (RX.tellMore.test(t)){ tags.add('open_question'); tags.delete('closed_question'); }
   // threat, unless it is a reassurance ("this won't go to HR")
   for (const s of splitSentences(t)){ if (RX.threat.test(s) && !RX.threatNeg.test(s)) tags.add('threat'); }
@@ -637,6 +639,7 @@ function ruleTags(text, turn){
   // "why don't you..." is advice phrased as a question
   // ("why don't we sit down / come up with a plan together" is an invitation, not advice)
   if (/\bwhy (don'?t|not) you\b/i.test(t)) { tags.add('advice'); tags.delete('open_question'); }
+  if (/^\s*(\w+[, ]+){0,3}why (don'?t|not) we\b/i.test(t) && !/\b(what|how|in your own words|tell me|what you think)\b/i.test(t)) tags.delete('open_question');
   // a friendly "got a few minutes?" opener is not a coaching miss
   if (turn === 1 && tags.has('private_move')) tags.delete('closed_question');
   return TAGS.filter(x=>tags.has(x));
@@ -704,6 +707,8 @@ function employeePrompt(sc, variant, state, sceneIdx){
     `What is true for you right now. You may share ONLY these facts:\n- ${allowed.join('\n- ')}`,
     `If your manager asks what is behind the situation and the facts above do not give a reason, stay vague (for example ${sc.vague || '"it\'s fine"'}). Never invent any other reason.`,
     `Your mood: ${moodText(state)}`,
+    ...(state.full && !state.said ? [`Your manager has earned your trust. In this reply, tell them the real reason plainly and specifically, in your own words. Do not just hint at it.`] : []),
+    ...(state.hint && !state.full && !state.hintSaid ? [`You now feel safe enough to mention the partial fact above if your manager asks what is going on.`] : []),
     `Setting: ${sc.scenes[sceneIdx].desc}`,
     `At the start you said: "${sc.opening}"`,
     `Rules: reply as ${e.first} in first person with 1 to 3 short spoken sentences. Plain conversational English. No stage directions, no actions in asterisks, no quotation marks, do not start with your name. Never mention AI, simulations, scores or trust. Never coach your manager or comment on their technique.`
@@ -854,12 +859,13 @@ function scoreSession(log, state){
   else if (fGoal){ s.goal = 3; why.goal = 'Purpose came late (turn ' + fGoal + ')'; }
   else { s.goal = 2; why.goal = 'No clear purpose for the conversation'; }
   // Reality
-  if (state.full){ s.reality = 5; why.reality = 'Uncovered the real cause'; }
+  if (state.full && state.said){ s.reality = 5; why.reality = 'Uncovered the real cause'; }
+  else if (state.full){ s.reality = 4; why.reality = P('Earned enough trust, but the real cause never came out directly'); }
   else if (state.hint){ s.reality = 4; why.reality = 'Got a hint of the cause, not the full story'; }
   else if (open >= 3){ s.reality = 3; why.reality = 'Explored, but the cause stayed hidden'; }
   else { s.reality = 2; why.reality = P('Little exploration of what is going on for {name}'); }
   // a scenario's must-say move (e.g. naming the behavior in S4) caps Reality when missing
-  if (SC.keyMove && !log.some(l=>SC.keyMove.rx.test(normalize(l.text))) && s.reality > 3){ s.reality = 3; why.reality += ' (key point never stated)'; }
+  if (SC.keyMove && !log.some(l=>SC.keyMove.rx.test(normalize(l.text)) || (SC.keyMove.byEither && SC.keyMove.rx.test(normalize(l.reply||'')))) && s.reality > 3){ s.reality = 3; why.reality += ' (key point never stated)'; }
   // Options
   if (fOpt && (!fAdv || fOpt <= fAdv)){ s.options = 5; why.options = P('Asked for {name}\'s ideas before your own'); }
   else if (fOpt){ s.options = 3; why.options = 'Asked for ideas, but after giving advice'; }
@@ -930,7 +936,8 @@ function buildStrengths(log, state){
   if (oq && (!fAdv || oq.turn <= fAdv)){ used.add(oq.turn); out.push(`${P("You asked for {name}'s ideas before offering yours:")} "${q(oq.text, RX.options)}"`); }
   const ns = log.find(l=>l.tags.includes('next_step') && l.scene >= 1 && !used.has(l.turn));
   if (ns) out.push(`You worked toward a concrete next step: "${q(ns.text, RX.nextStep)}"`);
-  if (state.full) out.push(P('You built enough trust for {name} to share ') + SC.revealPhrase + '.');
+  if (state.full && state.said) out.push(P('You built enough trust for {name} to share ') + SC.revealPhrase + '.');
+  else if (state.full) out.push(P('You built strong trust with {name}, enough that {he} was ready to open up.'));
   if (log.length && !countTag(log,'blame') && !countTag(log,'threat')) out.push('Your tone stayed respectful throughout, with no blame or threat language.');
   if (!out.length && log.length) out.push(`You kept the conversation going for ${log.length} turn${log.length===1?'':'s'}.`);
   return out.slice(0,3);
@@ -950,7 +957,8 @@ function buildImprovements(log, state){
   const open = countTag(log,'open_question'), closed = countTag(log,'closed_question');
   if (closed > open){ const c = log.find(l=>l.tags.includes('closed_question')); out.push(`Most of your questions were closed. Try starting with what or how instead, for example in place of "${q(c.text)}" (Questioning)`); }
   if (log.length >= 3 && !countTag(log,'empathy') && !countTag(log,'reflection')) out.push(P('You did not acknowledge how {name} was feeling or reflect back what {he} said (Listening and empathy).'));
-  if (log.length && SC.keyMove && !log.some(l=>SC.keyMove.rx.test(normalize(l.text)))) out.push(SC.keyMove.miss);
+  if (log.length && SC.keyMove && !log.some(l=>SC.keyMove.rx.test(normalize(l.text)) || (SC.keyMove.byEither && SC.keyMove.rx.test(normalize(l.reply||''))))) out.push(SC.keyMove.miss);
+  if (log.length && state.full && !state.said) out.push(P('{name} trusted you enough to share the real cause, but it never came up directly. A plain "What else is behind this for you?" would likely have surfaced it (Reality).'));
   if (log.length && !state.full) out.push(P('{name} never shared the real cause. More open questions and acknowledgment would have built the trust {he} needed (Reality).'));
   if (log.length && !log.some(l=>l.tags.includes('next_step') && l.scene >= 1)) out.push('The conversation ended without a specific next step and follow-up date (Way forward).');
   if (log.length && !countTag(log,'goal')) out.push('You did not set a purpose for the conversation at the start (Goal).');
@@ -1337,6 +1345,8 @@ async function sendTurn(){
       await bubbleSay(reply);
     }
     if (stale()) return;
+    if (Session.state.full && Session.variant.revealRx && Session.variant.revealRx.test(normalize(entry.reply))){ if (!Session.state.said) Session.state.saidTurn = turn; Session.state.said = true; }
+    if (Session.state.hint) Session.state.hintSaid = true;
     Session.state.lastNegative = false;
   } catch(err){
     console.error(err);
@@ -1394,7 +1404,7 @@ function startSession(){
   $('reply').placeholder = 'Say something to ' + SC.employee.first + '...';
   Session.variant = pickVariant();
   const st = SC.start[Session.difficulty];
-  Session.state = { trust:st.trust, openness:st.openness, peakTrust:st.trust, hint:false, full:false, lastNegative:false };
+  Session.state = { trust:st.trust, openness:st.openness, peakTrust:st.trust, hint:false, full:false, said:false, hintSaid:false, lastNegative:false };
   Session.id = (Session.id || 0) + 1; Session.finishing = false;
   Session.sceneIdx = 0; Session.turn = 0; Session.log = []; Session.ended = false; Session.hints = [];
   $('btnHint').classList.add('hidden');
@@ -1483,8 +1493,10 @@ function renderReport(r){
   const rws = r.rewrites.length ? r.rewrites.map(w=>`<h2 style="font-size:16px;margin-top:4px">Turn ${w.turn}</h2>
     <div class="rw"><div><span class="h">YOU SAID</span><p>"${esc(w.said)}"</p></div><div><span class="h">WHY IT MISSED</span><p>${esc(w.why)}</p></div><div class="good"><span class="h">STRONGER VERSION</span><p>"${esc(w.better)}"</p></div></div>`).join('')
     : '<p class="muted" style="margin:0">None of your turns needed a rewrite. Nice work.</p>';
-  const learned = r.state.full
+  const learned = (r.state.full && r.state.said)
     ? `<p style="margin:0;color:#E8E8E8">You uncovered the real cause: ${esc(r.variant.unrevealed)}</p>`
+    : r.state.full
+    ? `<p style="margin:0;color:#E8E8E8">${esc(r.variant.unrevealed)} ${esc(P('{name} trusted you enough to tell you (trust reached ' + r.state.peakTrust + '), but it never came out directly. Ask "what else is behind this?" once trust is high.'))}</p>`
     : `<p style="margin:0;color:#E8E8E8">${esc(r.variant.unrevealed)} ${esc(P('{He} would have shared this at trust 70'))}; you reached a peak of ${r.state.peakTrust}.</p>`;
   $('screen-report').innerHTML = `
     <div class="rep-head"><div class="strip"></div><div class="in">
@@ -1504,7 +1516,7 @@ function renderReport(r){
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Rewritten answers</h2>${rws}</div>
     <div class="row2">
-      <div class="card" style="background:#111;color:#fff;display:flex;flex-direction:column;gap:12px"><h2>${r.state.full ? 'What you learned' : 'What you didn\'t learn'}</h2>${learned}</div>
+      <div class="card" style="background:#111;color:#fff;display:flex;flex-direction:column;gap:12px"><h2>${(r.state.full && r.state.said) ? 'What you learned' : 'What you didn\'t learn'}</h2>${learned}</div>
       <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Try next time</h2><ol style="margin:0;padding-left:20px;line-height:1.6">${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
     </div>
     <details class="card" open style="display:flex;flex-direction:column;gap:14px"><summary style="font-size:20px;font-weight:700">Conversation transcript</summary>

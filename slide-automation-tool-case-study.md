@@ -12,7 +12,7 @@ subtitle: A PowerPoint reporting tool built with AI
 
 **[JavaScript · JSZip · SheetJS · Claude]**
 
-[Open the tool](/assets/css/slide-automation-tool.html) · <a href="/assets/css/slide-automation-tool.html" download>Download it</a> (single HTML file, opens in Chrome or Edge, works offline, no install)
+[Open the tool](/assets/css/slide-automation-tool.html) (opens in Chrome or Edge, no install)
 
 ![A PowerPoint template with placeholders next to the finished slide with values from Excel](/assets/css/slide-01-before-after.png)
 
@@ -104,7 +104,7 @@ You don't need to be a developer to do this. You do need to know what a correct 
 
 ## Try it for yourself
 
-[Open Slide Automation Tool](/assets/css/slide-automation-tool.html) in Chrome or Edge, or <a href="/assets/css/slide-automation-tool.html" download>download the file</a> to run it from your desktop. Click **Load sample files** to start with two rep scorecard templates and 100 reps, or <a href="/assets/css/slide-automation-sample-files.zip" download>download the sample files</a> to practice loading your own. The download includes a two-column file for a single deck and a three-column batch for one template. All names and numbers in the samples are fictional.
+[Open Slide Automation Tool](/assets/css/slide-automation-tool.html) in Chrome or Edge. Click **Load sample files** to start with two rep scorecard templates and 100 reps, or <a href="/assets/css/slide-automation-sample-files.zip" download>download the sample files</a> to practice loading your own. The download includes a two-column file for a single deck and a three-column batch for one template. All names and numbers in the samples are fictional.
 
 [← Back to portfolio home](/)
 {% endraw %}

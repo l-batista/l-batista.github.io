@@ -25,7 +25,7 @@ subtitle: A self-paced SQL dungeon game where every locked door opens with a rea
     <small>Loads the game (about 2 MB). Click inside the game to use the keyboard.</small>
   </button>
 </div>
-<div class="rv-links"><a href="/assets/css/records-vault.html" target="_blank" rel="noopener">Open full screen in a new tab</a> (best on mobile) · <a href="/assets/css/records-vault.html" download>Download it</a> (single HTML file, no install) · Sound on recommended</div>
+<div class="rv-links"><a href="/assets/css/records-vault.html" target="_blank" rel="noopener">Open full screen in a new tab</a> (best on mobile) · Sound on recommended</div>
 
 <script>
 document.getElementById('rv-play').addEventListener('click', function () {

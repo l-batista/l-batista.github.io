@@ -25,7 +25,7 @@ subtitle: A manager coaching simulator where an AI employee reacts to how you co
     <small>Best in Chrome or Edge on a laptop. The first run downloads an AI model (about 1 to 2 GB) that then stays in your browser.</small>
   </button>
 </div>
-<div class="cs-links"><a href="/assets/css/coaching-simulator.html" target="_blank" rel="noopener">Open full screen in a new tab</a> · <a href="/assets/css/coaching-simulator.html?mock=1" target="_blank" rel="noopener">Quick preview</a> (scripted replies, no download) · <a href="/assets/css/coaching-simulator.html" download>Download it</a> (single HTML file, no install)</div>
+<div class="cs-links"><a href="/assets/css/coaching-simulator.html" target="_blank" rel="noopener">Open full screen in a new tab</a> · <a href="/assets/css/coaching-simulator.html?mock=1" target="_blank" rel="noopener">Quick preview</a> (scripted replies, no download)</div>
 
 <script>
 document.getElementById('cs-play').addEventListener('click', function () {

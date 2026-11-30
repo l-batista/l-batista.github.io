@@ -8,7 +8,7 @@ subtitle: A contractor data and supplier reporting tool built with AI
 
 **[JavaScript · SheetJS · SVG charts · Claude]**
 
-[Open the tool](/assets/css/contingent-workforce-supplier-review.html) · <a href="/assets/css/contingent-workforce-supplier-review.html" download>Download it</a> (single HTML file, opens in Chrome or Edge, no install)
+[Open the tool](/assets/css/contingent-workforce-supplier-review.html) (opens in Chrome or Edge, no install)
 
 ![Governance trends for a fictional clinical supply chain contractor workforce](/assets/css/cwsr-01-governance.png)
 
@@ -108,6 +108,6 @@ If an interviewer asks how I'd take this further, my honest answer is that I'd s
 
 ## Try it for yourself
 
-[Open Contingent Workforce Supplier Review](/assets/css/contingent-workforce-supplier-review.html) in Chrome or Edge, or <a href="/assets/css/contingent-workforce-supplier-review.html" download>download the file</a> to run it from your desktop. The demo data loads automatically, and the Data check page is the place to start. You can also <a href="/assets/css/supplier-review-sample-data.xlsx" download>download the sample workbook</a> to practice loading files. All suppliers, people, rates and amounts in the sample are fictional.
+[Open Contingent Workforce Supplier Review](/assets/css/contingent-workforce-supplier-review.html) in Chrome or Edge. The demo data loads automatically, and the Data check page is the place to start. You can also <a href="/assets/css/supplier-review-sample-data.xlsx" download>download the sample workbook</a> to practice loading files. All suppliers, people, rates and amounts in the sample are fictional.
 
 [← Back to portfolio home](/)

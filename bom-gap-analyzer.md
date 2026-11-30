@@ -8,7 +8,7 @@ subtitle: A 4-week material planning tool built with AI
 
 **[Python · Pyodide · NetworkX · SciPy · JavaScript · Claude]**
 
-[Open the tool](/assets/css/bom-gap-analyzer.html) · <a href="/assets/css/bom-gap-analyzer.html" download>Download it</a> (single HTML file, opens in Chrome or Edge, no install)
+[Open the tool](/assets/css/bom-gap-analyzer.html) (opens in Chrome or Edge, no install)
 
 ![BOM Gap Analyzer planning four weeks of demand for a sample medical device line](/assets/css/bom-01-feasibility.png)
 
@@ -107,6 +107,6 @@ You don't need to be a developer, or even an expert in the domain, to do this. Y
 
 ## Try it for yourself
 
-[Open BOM Gap Analyzer](/assets/css/bom-gap-analyzer.html) in Chrome or Edge, or <a href="/assets/css/bom-gap-analyzer.html" download>download the file</a> to run it from your desktop. Click **Load demo data** to start with a sample medical device line, or <a href="/assets/css/bom-demo-data.xlsx" download>download the sample workbook</a> to practice the upload step. The first open needs an internet connection to load the calculation engine. All part numbers, quantities, and prices in the sample are fictional.
+[Open BOM Gap Analyzer](/assets/css/bom-gap-analyzer.html) in Chrome or Edge. Click **Load demo data** to start with a sample medical device line, or <a href="/assets/css/bom-demo-data.xlsx" download>download the sample workbook</a> to practice the upload step. The first open needs an internet connection to load the calculation engine. All part numbers, quantities, and prices in the sample are fictional.
 
 [← Back to portfolio home](/)

@@ -121,3 +121,13 @@ a.project-card:hover {
   margin-left: 6px;
   font-weight: 700;
 }
+
+.tool-cta-inline {
+  font-size: 15px;
+  color: #475569;
+  margin-top: -6px;
+}
+
+.tool-cta-inline a {
+  font-weight: 700;
+}

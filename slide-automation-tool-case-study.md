@@ -14,6 +14,8 @@ subtitle: A PowerPoint reporting tool built with AI
 
 [Open the tool](/assets/css/slide-automation-tool.html) (opens in Chrome or Edge, no install)
 
+<p class="tool-cta-inline">Want to use this at your organization? <a href="https://www.linkedin.com/in/luisgbatista/" target="_blank" rel="noopener">Reach out on LinkedIn</a></p>
+
 ![A PowerPoint template with placeholders next to the finished slide with values from Excel](/assets/css/slide-01-before-after.png)
 
 ## The problem

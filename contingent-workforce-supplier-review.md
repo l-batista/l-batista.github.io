@@ -10,6 +10,8 @@ subtitle: A contractor data and supplier reporting tool built with AI
 
 [Open the tool](/assets/css/contingent-workforce-supplier-review.html) (opens in Chrome or Edge, no install)
 
+<p class="tool-cta-inline">Want to use this at your organization? <a href="https://www.linkedin.com/in/luisgbatista/" target="_blank" rel="noopener">Reach out on LinkedIn</a></p>
+
 ![Governance trends for a fictional clinical supply chain contractor workforce](/assets/css/cwsr-01-governance.png)
 
 ## Why I built this

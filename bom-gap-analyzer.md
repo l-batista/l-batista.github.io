@@ -10,6 +10,8 @@ subtitle: A 4-week material planning tool built with AI
 
 [Open the tool](/assets/css/bom-gap-analyzer.html) (opens in Chrome or Edge, no install)
 
+<p class="tool-cta-inline">Want to use this at your organization? <a href="https://www.linkedin.com/in/luisgbatista/" target="_blank" rel="noopener">Reach out on LinkedIn</a></p>
+
 ![BOM Gap Analyzer planning four weeks of demand for a sample medical device line](/assets/css/bom-01-feasibility.png)
 
 ## The problem

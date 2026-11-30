@@ -11,6 +11,8 @@ subtitle: A live performance calibration tool built with AI
 
 [Open the tool](/assets/css/calibration-board.html) (opens in any browser, no install)
 
+<p class="tool-cta-inline">Want to use this at your organization? <a href="https://www.linkedin.com/in/luisgbatista/" target="_blank" rel="noopener">Reach out on LinkedIn</a></p>
+
 ![Calibration Board with a sample Finance org loaded](/assets/css/01-board.png)
 
 ## The problem

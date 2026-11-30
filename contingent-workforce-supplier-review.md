@@ -110,4 +110,6 @@ If an interviewer asks how I'd take this further, my honest answer is that I'd s
 
 [Open Contingent Workforce Supplier Review](/assets/css/contingent-workforce-supplier-review.html) in Chrome or Edge. The demo data loads automatically, and the Data check page is the place to start. You can also <a href="/assets/css/supplier-review-sample-data.xlsx" download>download the sample workbook</a> to practice loading files. All suppliers, people, rates and amounts in the sample are fictional.
 
+{% include tool-cta.html %}
+
 [← Back to portfolio home](/)

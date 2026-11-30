@@ -109,4 +109,6 @@ You don't need to be a developer, or even an expert in the domain, to do this. Y
 
 [Open BOM Gap Analyzer](/assets/css/bom-gap-analyzer.html) in Chrome or Edge. Click **Load demo data** to start with a sample medical device line, or <a href="/assets/css/bom-demo-data.xlsx" download>download the sample workbook</a> to practice the upload step. The first open needs an internet connection to load the calculation engine. All part numbers, quantities, and prices in the sample are fictional.
 
+{% include tool-cta.html %}
+
 [← Back to portfolio home](/)

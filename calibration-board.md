@@ -108,4 +108,6 @@ You don't need to be a developer to do this. You do need to know the work well e
 
 [Open Calibration Board](/assets/css/calibration-board.html) in your browser. It opens with sample data so you can try every feature before loading your own file. All names in the sample and screenshots are fictional.
 
+{% include tool-cta.html %}
+
 [← Back to home](/)

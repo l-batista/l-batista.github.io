@@ -107,3 +107,17 @@ a.project-card:hover {
   .carousel-btn { display: none; }
   .is-carousel .project-grid { grid-auto-columns: 85%; }
 }
+
+.tool-cta {
+  margin: 30px 0 20px;
+  padding: 18px 22px;
+  border-left: 4px solid #14B8A6;
+  border-radius: 8px;
+  background: #F1F5F9;
+  font-size: 17px;
+}
+
+.tool-cta a {
+  margin-left: 6px;
+  font-weight: 700;
+}

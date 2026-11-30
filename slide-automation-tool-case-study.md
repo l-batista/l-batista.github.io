@@ -106,5 +106,8 @@ You don't need to be a developer to do this. You do need to know what a correct 
 
 [Open Slide Automation Tool](/assets/css/slide-automation-tool.html) in Chrome or Edge. Click **Load sample files** to start with two rep scorecard templates and 100 reps, or <a href="/assets/css/slide-automation-sample-files.zip" download>download the sample files</a> to practice loading your own. The download includes a two-column file for a single deck and a three-column batch for one template. All names and numbers in the samples are fictional.
 
-[← Back to portfolio home](/)
 {% endraw %}
+
+{% include tool-cta.html %}
+
+[← Back to portfolio home](/)

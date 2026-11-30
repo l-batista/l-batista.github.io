@@ -60,7 +60,7 @@ ul.facts{margin:0;padding-left:20px;line-height:1.7}
 .caption .t{font-size:15px;font-weight:600}
 .bubble{position:absolute;left:280px;top:250px;width:370px;background:#fff;border-radius:16px;padding:18px 22px;box-shadow:0 6px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:6px;z-index:4}
 .bubble .nm{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--red)}
-.bubble .tx{font-size:19px;line-height:1.45;min-height:28px}
+.bubble .tx{font-size:19px;line-height:1.45;min-height:28px;max-height:380px;overflow-y:auto}
 .bubble .tail{position:absolute;right:-10px;top:40px;width:20px;height:20px;background:#fff;transform:rotate(45deg)}
 .dots span{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#999;animation:dot 1.2s infinite}
 .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
@@ -169,7 +169,8 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
 <!-- SELECT -->
 <section id="screen-select" class="page hidden">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">CHOOSE A SCENARIO</span><h1>Who are you meeting with today?</h1></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">CHOOSE A SCENARIO</span><h1>Who are you meeting with today?</h1>
+      <p class="muted" style="margin:0;max-width:640px">Each employee has a <b>hidden cause</b> behind the situation: the real reason they are struggling or behaving this way. You won't be told what it is. Good coaching earns enough trust for them to share it, and it changes each time you play.</p></div>
     <div style="display:flex;align-items:center;gap:10px"><span class="small muted">Difficulty</span>
       <div class="seg" role="group" aria-label="Difficulty"><button id="dStd" class="on">Standard</button><button id="dHard">Challenging</button></div></div>
   </div>
@@ -183,6 +184,10 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
     <span class="kicker" id="briefKicker"></span>
     <h1 id="briefTitle"></h1>
     <p class="muted" style="margin:0" id="briefIntro"></p>
+  </div>
+  <div class="card" style="display:flex;gap:16px;align-items:flex-start;border-left:6px solid var(--red)">
+    <span class="kicker" style="flex:none;padding-top:3px">HIDDEN CAUSE</span>
+    <p style="margin:0" id="briefHidden"></p>
   </div>
   <div class="row2">
     <div class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -214,12 +219,14 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
         <div class="tracker" id="tracker"></div>
         <div style="display:flex;align-items:center;gap:16px">
           <span id="turnLabel" style="font-size:14px;color:#D6D6D6">Turn 1 of 10</span>
+          <button id="btnBriefPop" style="font-size:13px;font-weight:600;height:36px;padding:0 16px;border-radius:6px;border:1px solid #777;background:transparent;color:#fff">Briefing</button>
           <button id="btnEnd" style="font-size:13px;font-weight:600;height:36px;padding:0 16px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff">End conversation</button>
         </div>
       </div>
       <div class="caption" id="caption"><span class="k" id="capK">SCENE 1</span><span class="t" id="capT"></span></div>
       <div class="bubble" id="bubble"><span class="nm" id="bubbleName"></span><span class="tx" id="bubbleText"></span><div class="tail"></div></div>
       <button class="btn btn-red wrapbtn hidden" id="btnWrap">Wrap up and see your report</button>
+      <button class="btn btn-outline hidden" id="btnHint" style="position:absolute;left:220px;bottom:176px;z-index:6;border-color:var(--red);color:var(--red-dark)">Feeling stuck? Get a hint</button>
       <div class="inputbar">
         <button class="mic" id="btnMic" aria-label="Speak your reply">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
@@ -264,6 +271,36 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
       </div>
     </details>
     <div style="display:flex;gap:12px;justify-content:flex-end"><button class="btn btn-black" id="btnSettingsSave">Done</button></div>
+  </div>
+</div>
+
+<!-- BRIEFING POP-UP (during the scenario) -->
+<div class="modalbg hidden" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefPopTitle">
+  <div class="modal">
+    <span class="kicker" id="briefPopKicker"></span>
+    <h2 id="briefPopTitle"></h2>
+    <p class="small muted" style="margin:0" id="briefPopIntro"></p>
+    <h2 style="font-size:16px">What you know</h2>
+    <ul class="facts small" id="briefPopFacts"></ul>
+    <h2 style="font-size:16px">Your goal</h2>
+    <p class="small" style="margin:0" id="briefPopGoal"></p>
+    <p class="small muted" style="margin:0;background:var(--gray);border-radius:8px;padding:10px 12px" id="briefPopHidden"></p>
+    <div style="display:flex;justify-content:flex-end"><button class="btn btn-black" id="btnBriefClose">Back to the conversation</button></div>
+  </div>
+</div>
+
+<!-- HINT POP-UP -->
+<div class="modalbg hidden" id="hintModal" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
+  <div class="modal">
+    <span class="kicker">COACHING HINT</span>
+    <h2 id="hintTitle">What seems to be getting in the way</h2>
+    <p style="margin:0" id="hintWhy"></p>
+    <div style="background:#FFF7F8;border:1.5px solid var(--red);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+      <span class="small" style="font-weight:700;letter-spacing:1.2px;color:var(--red-dark)">YOU COULD TRY SOMETHING LIKE</span>
+      <p style="margin:0" id="hintTry"></p>
+    </div>
+    <p class="small muted" style="margin:0">Put it in your own words. Using a hint doesn't change your score, but it is noted in your report.</p>
+    <div style="display:flex;justify-content:flex-end"><button class="btn btn-black" id="btnHintClose">Got it</button></div>
   </div>
 </div>
 
@@ -695,10 +732,12 @@ function cleanReply(raw, firstName){
   s = s.trim().replace(/^["']+|["']+$/g,'');
   s = s.replace(/\*[^*]{0,80}\*/g,'').replace(/\([^)]{0,60}\)/g,'');
   s = s.replace(/\s+/g,' ').trim();
-  const sents = splitSentences(s).slice(0,3);
+  // Keep everything the employee said (what the manager already saw streaming in).
+  // Only drop a dangling fragment if the model was cut off mid-sentence.
+  let sents = splitSentences(s);
+  if (sents.length > 1 && !/[.!?…]["')]?$/.test(sents[sents.length-1])) sents = sents.slice(0,-1);
+  if (sents.length > 6) sents = sents.slice(0,6);
   s = sents.join(' ');
-  const words = s.split(' ');
-  if (words.length > 70) s = words.slice(0,70).join(' ') + '...';
   return s || 'Okay.';
 }
 
@@ -1233,7 +1272,7 @@ function setBusy(b){
   Session.busy = b;
   $('btnSend').disabled = b; $('reply').disabled = b;
   $('btnMic').disabled = !Voice.rec || b;
-  $('btnEnd').disabled = b; $('btnWrap').disabled = b;
+  $('btnEnd').disabled = b; $('btnWrap').disabled = b; $('btnHint').disabled = b; $('btnBriefPop').disabled = b;
 }
 async function sendTurn(){
   if (Session.busy || Session.ended) return;
@@ -1279,7 +1318,7 @@ async function sendTurn(){
       // show the expression first, then stream the words into the bubble
       renderScene();
       let started = false;
-      const raw = await LLM.stream(msgs, { temperature:0.7, max_tokens:140 }, (partial)=>{
+      const raw = await LLM.stream(msgs, { temperature:0.7, max_tokens:220 }, (partial)=>{
         if (stale()) return;
         const p = streamPreview(partial, SC.employee.first);
         if (p){ started = true; clearInterval(revealTimer); $('bubbleText').textContent = p; }
@@ -1289,7 +1328,7 @@ async function sendTurn(){
       entry.reply = reply;
       $('bubbleText').textContent = reply;
     } else {
-      const raw = await LLM.chat(msgs, { temperature:0.7, max_tokens:140, purpose:'employee' });
+      const raw = await LLM.chat(msgs, { temperature:0.7, max_tokens:220, purpose:'employee' });
       if (stale()) return;
       const reply = cleanReply(raw, SC.employee.first);
       entry.reply = reply;
@@ -1313,6 +1352,7 @@ async function sendTurn(){
   renderScene();
   const ns = Session.log.some(l=>l.tags.includes('next_step'));
   $('btnWrap').classList.toggle('hidden', !(Session.sceneIdx === 2 && ns) || Session.turn >= 10);
+  refreshHint();
   if (Session.turn >= 10){ Session.ended = true; $('reply').disabled = true; $('btnSend').disabled = true; openEnd(true); }
   else $('reply').focus();
 }
@@ -1356,13 +1396,40 @@ function startSession(){
   const st = SC.start[Session.difficulty];
   Session.state = { trust:st.trust, openness:st.openness, peakTrust:st.trust, hint:false, full:false, lastNegative:false };
   Session.id = (Session.id || 0) + 1; Session.finishing = false;
-  Session.sceneIdx = 0; Session.turn = 0; Session.log = []; Session.ended = false;
+  Session.sceneIdx = 0; Session.turn = 0; Session.log = []; Session.ended = false; Session.hints = [];
+  $('btnHint').classList.add('hidden');
   setBusy(false);
   $('reply').value = ''; $('btnWrap').classList.add('hidden'); $('endModal').classList.add('hidden');
   show('screen-scene');
   renderScene();
   bubbleSay(SC.opening);
   setTimeout(()=>$('reply').focus(), 200);
+}
+// A hint is offered from turn 6 if the employee is still guarded or trust is falling
+function hintAvailable(){
+  if (Session.ended || Session.turn < 6 || Session.state.full) return false;
+  const last2 = Session.log.slice(-2).reduce((a,l)=>a + l.dT, 0);
+  return Session.state.trust < 45 || last2 < 0 || !Session.state.hint;
+}
+function buildHint(log, state){
+  const recent = log.slice(-3);
+  const has = t => recent.some(l=>l.tags.includes(t));
+  const neg = [...recent].reverse().find(l=>l.tags.includes('threat') || l.tags.includes('blame'));
+  if (neg) return { why: P('{name} got defensive after turn ' + neg.turn + '. When someone feels blamed or threatened, they protect themselves and stop sharing. Repair the moment before asking anything else.'),
+    try: P('I think I came in harder than I meant to. I\'m not here to blame you. I\'d really like to understand what\'s going on for you.') };
+  const closed = recent.filter(l=>l.tags.includes('closed_question')).length, open = recent.filter(l=>l.tags.includes('open_question')).length;
+  if (closed > open) return { why: P('Your last few questions could be answered with a yes or no, so {name} can say very little. Questions that start with what or how invite {him} to explain.'), try: SC.exemplars.closed };
+  if (has('advice') && !has('options')) return { why: P('You have been offering solutions before {name} has explained what is going on. People open up when they feel heard, not fixed.'), try: SC.exemplars.advice };
+  if (!has('empathy') && !has('reflection')) return { why: P('You haven\'t acknowledged what {name} has been saying. Reflecting it back, or naming how it might feel, shows you are listening and builds trust.'), try: SC.exemplars.none };
+  return { why: P('{name} is still holding back. Slow down: acknowledge what {he} just said, then ask one open question and give {him} room to answer.'), try: SC.exemplars.closed };
+}
+function refreshHint(){ $('btnHint').classList.toggle('hidden', !hintAvailable() || Session.busy); }
+function openHint(){
+  const hnt = buildHint(Session.log, Session.state);
+  $('hintWhy').textContent = hnt.why; $('hintTry').textContent = '"' + hnt.try + '"';
+  if (!Session.hints.includes(Session.turn + 1)) Session.hints.push(Session.turn + 1);
+  Voice.stop();
+  $('hintModal').classList.remove('hidden');
 }
 function openEnd(auto){
   $('endTitle').textContent = auto ? 'That was your last turn' : 'End the conversation?';
@@ -1398,7 +1465,7 @@ async function buildReport(){
   return {
     ...sc, rewrites,
     strengths: buildStrengths(log, state), improvements: buildImprovements(log, state), tips: buildTips(sc.scores),
-    variant: Session.variant, state, turns: log.length,
+    variant: Session.variant, state, turns: log.length, hints: [...(Session.hints || [])],
     transcript: log.map(l=>({ turn:l.turn, text:l.text, reply:l.reply, tags:l.tags.filter(t=>t !== 'private_move'), dT:l.dT })),
     date: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })
   };
@@ -1427,7 +1494,7 @@ function renderReport(r){
         <div class="stat" style="background:#111;color:#fff"><span class="l" style="color:#D6D6D6">OVERALL</span><span class="v">${r.overall}<span style="font-size:18px;color:#D6D6D6"> / 5</span></span></div>
         <div class="stat" style="background:var(--gray)"><span class="l muted">FINAL TRUST</span><span class="v">${r.state.trust}<span style="font-size:18px;color:#4A4A4A"> / 100</span></span></div>
       </div></div>
-      <div class="variantline">Hidden cause this session (variant ${r.variant.id}): ${esc(r.variant.label)}.</div></div>
+      <div class="variantline">Hidden cause this session (variant ${r.variant.id}): ${esc(r.variant.label)}.${r.hints.length ? ` · Hint${r.hints.length > 1 ? 's' : ''} used before turn ${r.hints.join(', ')}.` : ''}</div></div>
     <div class="row2">
       <div class="card" style="display:flex;flex-direction:column;gap:16px"><h2>Scorecard</h2>${bars}</div>
       <div style="display:flex;flex-direction:column;gap:24px">
@@ -1471,6 +1538,19 @@ function setScenario(id){
   const next = SCENARIOS.find(s=>s.id === id) || S1;
   SC = next;
 }
+function hiddenCauseText(){
+  return P('What you know is only the surface. There is a hidden cause behind it that {name} won\'t mention unless {he} trusts you: one of three possibilities, picked at random each time you play. Open questions, empathy and listening build that trust; blame, lectures and quick fixes lower it. Your report shows what the cause was.');
+}
+function openBriefPop(){
+  $('briefPopKicker').textContent = 'SCENARIO ' + SC.num + ' · BRIEFING';
+  $('briefPopTitle').textContent = SC.title + ' with ' + SC.employee.name;
+  $('briefPopIntro').textContent = SC.intro;
+  $('briefPopFacts').innerHTML = SC.facts.map(f=>`<li>${esc(f)}</li>`).join('');
+  $('briefPopGoal').textContent = SC.goal;
+  $('briefPopHidden').textContent = P('Remember: there is a hidden cause {name} will only share once {he} trusts you.');
+  Voice.stop();
+  $('briefModal').classList.remove('hidden');
+}
 function openBrief(id){
   setScenario(id);
   $('briefKicker').textContent = 'SCENARIO ' + SC.num + ' · BRIEFING';
@@ -1480,6 +1560,7 @@ function openBrief(id){
   $('briefGoal').textContent = SC.goal;
   $('briefReacts').textContent = SC.employee.first + ' reacts to how you coach. There is no script to follow.';
   $('briefPlay').textContent = SC.playNote;
+  $('briefHidden').textContent = hiddenCauseText();
   show('screen-brief');
 }
 function setDifficulty(d){
@@ -1533,6 +1614,10 @@ function init(){
   $('reply').addEventListener('keydown', e=>{ if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendTurn(); } });
   $('btnMic').onclick = ()=>Voice.toggle();
   $('btnEnd').onclick = ()=>openEnd(false);
+  $('btnBriefPop').onclick = openBriefPop;
+  $('btnBriefClose').onclick = ()=>{ $('briefModal').classList.add('hidden'); $('reply').focus(); };
+  $('btnHint').onclick = openHint;
+  $('btnHintClose').onclick = ()=>{ $('hintModal').classList.add('hidden'); $('reply').focus(); };
   $('btnWrap').onclick = ()=>openEnd(false);
   $('btnEndCancel').onclick = ()=>$('endModal').classList.add('hidden');
   $('btnEndConfirm').onclick = finish;
@@ -1543,7 +1628,7 @@ function init(){
     $('settingsModal').classList.add('hidden'); refreshApiButton();
   };
   $('apiProvider').onchange = ()=>{ $('apiModel').placeholder = $('apiProvider').value === 'anthropic' ? 'claude-sonnet-5-5' : 'gpt-4o-mini'; };
-  document.addEventListener('keydown', e=>{ if (e.key === 'Escape'){ $('settingsModal').classList.add('hidden'); if (!$('btnEndCancel').classList.contains('hidden')) $('endModal').classList.add('hidden'); } });
+  document.addEventListener('keydown', e=>{ if (e.key === 'Escape'){ $('settingsModal').classList.add('hidden'); $('briefModal').classList.add('hidden'); $('hintModal').classList.add('hidden'); if (!$('btnEndCancel').classList.contains('hidden')) $('endModal').classList.add('hidden'); } });
   Voice.init();
 }
 init();

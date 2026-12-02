@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Agentic AI Intake Portal
-subtitle: An AI intake, prioritization and project charter tool built with AI
+title: Digital AI Intake Portal
+subtitle: Scores and ranks AI use cases, recommends how to deliver each one, and turns approved ones into version-controlled project charters
 ---
 
 [← Back to portfolio home](/)
@@ -30,7 +30,7 @@ None of these steps is hard on its own. Together they make intake slow and hard 
 
 ## What the tool does
 
-The Agentic AI Intake Portal gives a bank's AI delivery team one front door for automation requests. A business team describes a use case through a short guided form. The tool scores it on value and feasibility, assigns a risk tier, recommends the cheapest delivery pattern that fits, estimates the financial return and places it on a ranked backlog. Once a use case is approved, the tool drafts a project charter from the same information and keeps track of every change to it after kickoff. A small AI model runs inside the browser to help read and write, while rules make every decision. The tool opens with eleven fictional banking use cases so the backlog is never empty.
+The Digital AI Intake Portal gives a bank's AI delivery team one front door for automation requests. A business team describes a use case through a short guided form. The tool scores it on value and feasibility, assigns a risk tier, recommends the cheapest delivery pattern that fits, estimates the financial return and places it on a ranked backlog. Once a use case is approved, the tool drafts a project charter from the same information and keeps track of every change to it after kickoff. A small AI model runs inside the browser to help read and write, while rules make every decision. The tool opens with eleven fictional banking use cases so the backlog is never empty.
 
 ### Submitting a use case
 
@@ -126,7 +126,7 @@ You don't need to be a developer to build something like this. You do need to kn
 
 ## Try it for yourself
 
-[Open the Agentic AI Intake Portal](/assets/css/ai-intake-portal.html) in Chrome or Edge. It opens on the submission form; the Backlog tab already holds eleven fictional banking use cases, and three of them have charters ready to edit under Project charters. To try the AI assistant, write a description in step 1 and click **Load AI model and suggest**. The first load downloads about 1 GB and takes a few minutes. Everything you enter stays in your browser. All teams, names and dollar figures are fictional, and the costs are illustrative defaults you can change in Settings.
+[Open the Digital AI Intake Portal](/assets/css/ai-intake-portal.html) in Chrome or Edge. It opens on the submission form; the Backlog tab already holds eleven fictional banking use cases, and three of them have charters ready to edit under Project charters. To try the AI assistant, write a description in step 1 and click **Load AI model and suggest**. The first load downloads about 1 GB and takes a few minutes. Everything you enter stays in your browser. All teams, names and dollar figures are fictional, and the costs are illustrative defaults you can change in Settings.
 
 {% include tool-cta.html %}
 

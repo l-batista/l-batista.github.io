@@ -1,3 +1,9 @@
+- title: Agentic AI Intake Portal
+  tags: JavaScript · WebLLM · WebGPU · Claude
+  summary: Scores AI use cases on value, feasibility and risk, recommends the cheapest delivery pattern, ranks the backlog and drafts version-controlled project charters.
+  url: /ai-intake-portal
+  featured: true
+
 - title: Contingent Workforce Supplier Review
   tags: JavaScript · SheetJS
   summary: Reconciles contractor rosters, spend, rate cards and POs, then reports monthly governance measures, PO burn and how suppliers compare.
@@ -22,7 +28,3 @@
   summary: Lets HRBPs adjust performance ratings live with leaders, see the distribution update, and export changes for HRIS upload.
   url: /calibration-board
   featured: false
-
-
-
-

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Intake & Prioritization Portal</title>
+<style>
+:root{
+  --navy:#0F2A4A;--navy2:#1B3E66;--teal:#0E8C7F;--teal-bg:#E3F4F1;--ink:#1C2430;--muted:#5B6675;--line:#DDE3EA;
+  --bg:#F5F7FA;--card:#FFFFFF;--t1:#B42318;--t1bg:#FDECEA;--t2:#B54708;--t2bg:#FEF3E2;--t3:#067647;--t3bg:#E6F4EC;
+  --ai:#6941C6;--aibg:#F2EEFC;--radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 28px 0}
+header h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.2px}
+header .sub{color:#B8C7DA;font-size:13px;margin-top:2px}
+nav{display:flex;gap:4px;margin-top:14px}
+nav button{background:transparent;border:0;color:#C9D6E6;padding:10px 16px;font-size:14px;cursor:pointer;border-radius:8px 8px 0 0;font-weight:500}
+nav button.active{background:var(--bg);color:var(--navy)}
+nav button:hover:not(.active){color:#fff}
+.aipill{margin-left:auto;align-self:center;font-size:12px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.12);color:#DCE6F2;cursor:pointer;border:0}
+.aipill.ready{background:#E9E3FB;color:var(--ai)}
+main{max-width:1320px;margin:0 auto;padding:24px 28px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 4px;font-weight:600}
+h3{font-size:15px;margin:0 0 10px;font-weight:600}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.grow{flex:1;min-width:240px}
+label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid #C8D1DC;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #9CC9F5;border-color:#5B9BD5}
+.err{color:var(--t1);font-size:12px;margin-top:4px;min-height:0}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid var(--navy2);background:var(--navy2);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--navy)}
+.btn.sec{background:#fff;color:var(--navy2);border-color:#B9C6D6}
+.btn.sec:hover{background:#F0F4F8}
+.btn.ai{background:var(--ai);border-color:var(--ai)}
+.btn.ai:hover{background:#5532A8}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.t1{background:var(--t1bg);color:var(--t1)}.t2{background:var(--t2bg);color:var(--t2)}.t3{background:var(--t3bg);color:var(--t3)}
+.pat{background:#E8EEF6;color:var(--navy2)}
+.pat.none{background:#EEEEEE;color:#555}
+.aib{background:var(--aibg);color:var(--ai)}
+.st{background:#EEF2F6;color:#3D4A5C;font-weight:500}
+.tblwrap{overflow-x:auto}table.bl{width:100%;border-collapse:collapse;font-size:14px}
+table.bl th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+table.bl th:hover{color:var(--ink)}
+table.bl td.nm{min-width:220px}table.bl td{padding:10px 8px;border-bottom:1px solid #EEF1F5;vertical-align:middle}
+table.bl tbody tr{cursor:pointer}
+table.bl tbody tr:hover{background:#F7FAFD}
+.prio{font-weight:700;font-size:15px;color:var(--navy)}
+.bar{height:6px;background:#E6ECF2;border-radius:4px;width:70px;margin-top:3px}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.filters select{width:auto;min-width:150px;padding:7px 10px;font-size:13px}
+.steps{display:flex;gap:8px;margin:6px 0 18px}
+.steps div{flex:1;font-size:12px;color:var(--muted);border-top:4px solid #E1E7EE;padding-top:6px}
+.steps div.on{border-color:var(--teal);color:var(--ink);font-weight:600}
+.steps div.done{border-color:#7CC5BC}
+.yn{display:flex;gap:8px}
+.yn label{display:flex;align-items:center;gap:6px;border:1px solid #C8D1DC;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14px}
+.yn input{margin:0}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #EEF1F5}
+.qrow:last-child{border-bottom:0}
+.qrow .q{font-size:14px}
+.preview{background:#F4F8FB;border:1px dashed #B9C9DA;border-radius:var(--radius);padding:14px 16px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:110px}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--muted)}
+.aibox{border:1px solid #D9CCF7;background:#FBF9FF;border-radius:var(--radius);padding:14px 16px;margin-bottom:6px}
+.tip{position:relative;display:inline-flex;margin-left:5px;vertical-align:-3px}
+.tip .q{width:16px;height:16px;border-radius:50%;border:1px solid #9AA8B8;color:#5B6675;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;cursor:help;background:#fff}
+.tip:hover .q,.tip:focus .q{border-color:var(--navy2);color:var(--navy2)}
+.tip .pop{display:none;position:absolute;top:22px;left:-14px;width:330px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(15,42,74,.18);border-radius:10px;padding:12px 14px;z-index:20;color:var(--ink);font-size:13px;font-weight:400;white-space:normal;text-align:left;line-height:1.45;cursor:default}
+.tip.right .pop{left:auto;right:-14px}
+.tip:hover .pop,.tip:focus .pop,.tip:focus-within .pop{display:block}
+.pop b.h{display:block;font-size:13px;margin-bottom:4px}
+.pop dl{margin:0}.pop dt{font-weight:600;margin-top:7px}.pop dd{margin:1px 0 0;color:#3D4A5C}
+.sug{border:1px solid #D9CCF7;background:var(--aibg);border-radius:var(--radius);padding:14px 16px;margin-top:14px}
+.sug .it{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #E4DAF8;font-size:14px}
+.sug .it:last-child{border-bottom:0}
+ul.r{margin:6px 0 0;padding-left:18px}
+ul.r li{margin:3px 0;font-size:14px}
+.flag{background:#FFF8E6;border:1px solid #F5D78E;color:#7A4D00;border-radius:8px;padding:8px 12px;font-size:13px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+table.fin{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}table.fin td{padding:4px 0;border-bottom:1px solid #EEF1F5}table.fin td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}table.fin tr.tot td{font-weight:700;border-bottom:1px solid var(--line)}
+.chlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.chlayout{grid-template-columns:1fr}}
+.chlist button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit}
+.chlist button.on{border-color:var(--navy2);box-shadow:inset 3px 0 0 var(--navy2)}
+.chlist button:hover{background:#F7FAFD}
+.charter{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 40px;font-size:14.5px}
+.charter h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
+.charter h2{font-size:15px;margin:24px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--navy);color:var(--navy);text-transform:none}
+.charter table{width:100%;border-collapse:collapse;margin:6px 0}
+.charter td,.charter th{border:1px solid #D5DDE6;padding:7px 10px;text-align:left;vertical-align:top}
+.charter th{background:#F1F5F9;font-weight:600;font-size:13px}
+.charter td.n{text-align:right;white-space:nowrap}
+.charter ul{margin:4px 0;padding-left:20px}.charter li{margin:3px 0}
+.charter .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px;margin:14px 0 4px;font-size:13px}
+.charter .meta div span{display:block;color:var(--muted);font-size:12px}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
+.sign div{border-top:1px solid #8896A6;padding-top:6px;font-size:13px;color:var(--muted);margin-top:26px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.gov{border:1px solid #BFD4E8;border-radius:var(--radius);padding:18px;background:#FBFDFF}
+.gov h3{color:var(--navy)}
+.tbd{color:var(--t2);font-style:italic}
+.progress{height:8px;background:#E6E0F7;border-radius:5px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--ai);width:0;transition:width .3s}
+.note{border-left:3px solid var(--teal);padding:4px 10px;margin:8px 0;font-size:14px;background:#F6FBFA}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+svg text{font-family:inherit}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agentic AI Intake &amp; Prioritization Portal</h1>
+  <div class="sub">Portfolio demo · synthetic banking data · built by Luis Batista</div>
+  <nav id="nav">
+    <button data-v="submit" class="active">Submit a use case</button>
+    <button data-v="backlog">Backlog</button>
+    <button data-v="detail" id="navDetail" style="display:none">Item detail</button>
+    <button data-v="charters">Project charters</button>
+    <button data-v="settings">Settings</button>
+    <button class="aipill" id="aiPill" title="In-browser AI model status">AI: not loaded</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Rules make every decision. The in-browser model only suggests and explains. Nothing leaves this browser.</footer>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none">
+
+<script>
+"use strict";
+const LOB = ["Retail","Commercial","Operations","Risk & Compliance","Technology"];
+const STATUSES = ["Submitted","Triage","Approved","In build","Live"];
+const PATTERNS = ["Existing GenAI tool","Workflow automation","RPA","IDP","AI-powered tool","Agent","Not a good AI candidate"];
+const SCOPE = {individual:"Each person on their own (drafting, summarizing, research)",team:"A team following a shared process"};
+const EFFORT = {reading:"Reading, deciding or writing",handoffs:"Routing, approvals, chasing people and status updates",keying:"Copying or keying data between systems"};
+const INPUTS = {structured:"Structured data (tables, system fields)",documents:"Documents or scanned images",emails:"Emails or free text",mixed:"A mix"};
+const RULES = {stable:"Stable and well defined",some:"Mostly defined, some judgment",changing:"Changing or unclear"};
+const API = {yes:"Yes",no:"No",unknown:"Unknown"};
+const ERR = {low:"Low",medium:"Medium",high:"High"};
+const MODELS = [
+  {id:"Qwen2.5-1.5B-Instruct-q4f16_1-MLC",label:"Qwen 2.5 1.5B (recommended, ~1.1 GB)"},
+  {id:"Llama-3.2-1B-Instruct-q4f16_1-MLC",label:"Llama 3.2 1B (smallest, ~0.9 GB)"},
+  {id:"Qwen2.5-3B-Instruct-q4f16_1-MLC",label:"Qwen 2.5 3B (best quality, ~2.5 GB)"}
+];
+const STORE_KEY = "intakePortal.v2";
+const DEFAULT_FIN = {
+  rates:{"Retail":55,"Commercial":85,"Operations":50,"Risk & Compliance":75,"Technology":80},
+  patterns:{
+    "Existing GenAI tool":{build:2000,run:0,share:30},
+    "Workflow automation":{build:15000,run:3000,share:40},
+    "RPA":{build:40000,run:10000,share:70},
+    "IDP":{build:80000,run:20000,share:60},
+    "AI-powered tool":{build:25000,run:5000,share:40},
+    "Agent":{build:150000,run:40000,share:50},
+    "Not a good AI candidate":{build:0,run:0,share:0}
+  }
+};
+const TIPS = {
+  priority:`<b class="h">Priority (out of 25)</b>Value (1-5) multiplied by Feasibility (1-5), so 25 is the highest possible score.<dl><dt>Value</dt><dd>Based on estimated net benefit per year, plus small bumps for customer-facing work, high error rates and regulatory exposure.</dd><dt>Feasibility</dt><dd>How digital the inputs are, how stable the rules are, and whether the systems have APIs.</dd></dl>`,
+  lob:`<b class="h">Line of business</b>The part of the bank that owns the process and would sponsor the work.<dl><dt>Retail</dt><dd>Consumer banking: checking and savings, cards, mortgages and branches.</dd><dt>Commercial</dt><dd>Lending and treasury services for businesses.</dd><dt>Operations</dt><dd>Back-office processing: payments, reconciliations and account servicing.</dd><dt>Risk &amp; Compliance</dt><dd>BSA/AML, KYC, fraud and regulatory reporting.</dd><dt>Technology</dt><dd>IT and internal tools.</dd></dl>`,
+  pattern:`<b class="h">Pattern</b>The kind of solution the rules recommend. The rules check the cheapest option first and move down this list.<dl><dt>Existing GenAI tool</dt><dd>Use an approved tool like Copilot or Claude with a shared prompt. Nothing to build.</dd><dt>Workflow automation</dt><dd>Routing, approvals and notifications in a tool like Power Automate or ServiceNow. No AI needed.</dd><dt>RPA</dt><dd>Robotic Process Automation: a software bot that repeats fixed clicks and keystrokes in existing systems.</dd><dt>IDP</dt><dd>Intelligent Document Processing: OCR plus AI that classifies documents, pulls out fields and checks them.</dd><dt>AI-powered tool</dt><dd>A small purpose-built app with AI inside, for a team that repeats the same task and needs consistent output.</dd><dt>Agent</dt><dd>An AI agent that reads unstructured inputs, makes judgment calls across systems, and hands off to a person when unsure.</dd><dt>Not a good AI candidate</dt><dd>Too little volume (under 20 hours a month) or rules too unclear to automate yet.</dd></dl>`,
+  tier:`<b class="h">Risk tier</b>Sets how much review the work needs before and after build. It does not lower priority.<dl><dt>Tier 1 (high)</dt><dd>Output reaches customers, decides on money or credit, or changes a system of record with no person approving. Needs model risk review.</dd><dt>Tier 2 (medium)</dt><dd>Touches customer personal data, or changes a system of record with a person approving.</dd><dt>Tier 3 (low)</dt><dd>Internal only, no customer data, read-only access to systems.</dd></dl>`,
+  hours:`<b class="h">Hours per month</b>Items handled per month × minutes per item ÷ 60. It is the manual effort in scope, not the hours that will be saved.`,
+  net:`<b class="h">Net benefit per year</b>An illustrative estimate, calculated by the tool rather than the submitter.<dl><dt>Labor savings</dt><dd>Hours per month × 12 × loaded hourly cost for the line of business × the share of hours the pattern typically frees up.</dd><dt>Plus avoidable losses</dt><dd>Optional submitter estimate, such as chargebacks or fines. Verified in triage.</dd><dt>Minus running cost</dt><dd>Yearly licenses and support for the pattern.</dd></dl>All assumptions are editable in Settings.`,
+  payback:`<b class="h">Payback</b>Months until the build cost is recovered: build cost ÷ monthly net benefit. Anything over 24 months is flagged as needing a business case before approval.`,
+  status:`<b class="h">Status</b>Where the use case is in the delivery process.<dl><dt>Submitted</dt><dd>Received, not yet reviewed.</dd><dt>Triage</dt><dd>The delivery team is checking the scores and asking the submitter questions.</dd><dt>Approved</dt><dd>Accepted and queued for build.</dd><dt>In build</dt><dd>Being developed and tested.</dd><dt>Live</dt><dd>Running in production and being monitored.</dd></dl>`
+};
+
+const SEED = [
+  {name:"Card dispute intake",avoidableLosses:120000,workScope:"team",mainEffort:"reading",consistentOutput:true,lob:"Retail",submitter:"Card Services Ops",description:"Customers dispute card charges through chat, email and phone. Agents read the customer message, pull the transaction from the card platform, check the merchant history in the fraud system, decide the dispute reason code and send the customer an acknowledgement. Reason codes are often chosen wrong and the case has to be reopened.",volume:4200,minutes:12,people:18,errorRate:"high",inputType:"emails",systems:"Card platform, Fraud system, CRM",api:"yes",rulesStability:"some",customerData:true,customerFacing:true,moneyDecision:false,writesSOR:true,humanApproval:true,status:"Triage"},
+  {name:"KYC periodic refresh",workScope:"team",mainEffort:"reading",consistentOutput:true,lob:"Risk & Compliance",submitter:"BSA/AML Office",description:"Every high risk customer needs a periodic KYC refresh. Analysts gather the customer profile, search news and sanctions sources, compare ownership documents with what is on file, and write a refresh summary for approval. Most of the time goes to collecting information from several systems.",volume:900,minutes:55,people:9,errorRate:"medium",inputType:"mixed",systems:"Core banking, KYC platform, Sanctions screening, Document repository",api:"unknown",rulesStability:"some",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:true,humanApproval:true,status:"Approved"},
+  {name:"Wire transfer exception handling",avoidableLosses:60000,workScope:"team",mainEffort:"keying",consistentOutput:true,lob:"Operations",submitter:"Payments Operations",description:"Wires that fail validation land in an exception queue. Staff check the beneficiary details against the payment message, correct formatting issues in the payment system and release the wire after a second person approves. The checks follow a fixed checklist.",volume:1600,minutes:9,people:6,errorRate:"medium",inputType:"structured",systems:"Payment hub, Core banking",api:"yes",rulesStability:"stable",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:true,humanApproval:true,status:"In build"},
+  {name:"Mortgage document checks",workScope:"team",mainEffort:"keying",consistentOutput:true,lob:"Retail",submitter:"Mortgage Fulfillment",description:"Processors review pay stubs, W-2s and bank statements uploaded by applicants, type the income and employer details into the loan system and compare them with the application. Scans are often low quality and the same document is checked twice.",volume:2500,minutes:18,people:14,errorRate:"high",inputType:"documents",systems:"Loan origination system, Document portal",api:"yes",rulesStability:"stable",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:true,humanApproval:true,status:"Submitted"},
+  {name:"Branch cash reconciliation",workScope:"team",mainEffort:"keying",consistentOutput:true,lob:"Operations",submitter:"Branch Operations",description:"Each branch exports teller cash totals at end of day and a back office team compares them with the general ledger report, then lists any differences for branch managers. The steps are the same every day.",volume:2200,minutes:6,people:4,errorRate:"low",inputType:"structured",systems:"Teller system, General ledger",api:"no",rulesStability:"stable",customerData:false,customerFacing:false,moneyDecision:false,writesSOR:false,humanApproval:false,status:"Live"},
+  {name:"Commercial loan covenant tracking",workScope:"team",mainEffort:"reading",consistentOutput:true,lob:"Commercial",submitter:"Commercial Credit Admin",description:"Borrowers send quarterly financial statements as PDFs. Credit analysts pull ratios such as debt service coverage, compare them with covenant thresholds in the loan agreement and log breaches in the credit system.",volume:350,minutes:45,people:5,errorRate:"medium",inputType:"documents",systems:"Credit system, Document repository",api:"unknown",rulesStability:"stable",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:true,humanApproval:true,status:"Submitted"},
+  {name:"Customer complaint triage",workScope:"team",mainEffort:"reading",consistentOutput:true,lob:"Retail",submitter:"Customer Experience",description:"Complaints arrive by email, web form and social media. A team reads each one, decides the product and issue category, checks whether it may be a regulatory complaint, routes it to the right team and sends the customer a first response.",volume:2000,minutes:8,people:7,errorRate:"medium",inputType:"emails",systems:"CRM, Complaint management system, Email",api:"yes",rulesStability:"some",customerData:true,customerFacing:true,moneyDecision:false,writesSOR:true,humanApproval:false,status:"Submitted"},
+  {name:"Credit memo summaries",workScope:"individual",mainEffort:"reading",consistentOutput:false,lob:"Commercial",submitter:"Commercial Underwriting",description:"Credit officers read long credit memos and borrower financials before committee and write their own one-page summary of risks and mitigants. Each officer does this alone and reviews the summary before using it. Nothing is entered into a system.",volume:600,minutes:25,people:30,errorRate:"low",inputType:"documents",systems:"Document repository",api:"no",rulesStability:"some",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:false,humanApproval:true,status:"Submitted"},
+  {name:"Account closure approvals",workScope:"team",mainEffort:"handoffs",consistentOutput:true,lob:"Operations",submitter:"Deposit Operations",description:"Closure requests sit in shared inboxes while staff email branch managers and compliance for sign-off, chase replies and update a tracking spreadsheet. The checks themselves are simple; most of the time is lost waiting on approvals and status updates.",volume:1200,minutes:15,people:6,errorRate:"medium",inputType:"structured",systems:"Core banking, Email, SharePoint tracker",api:"yes",rulesStability:"stable",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:true,humanApproval:true,status:"Triage"},
+  {name:"Commercial deal pricing assistant",workScope:"team",mainEffort:"reading",consistentOutput:true,lob:"Commercial",submitter:"Commercial Banking RMs",description:"Relationship managers price new loans using a spreadsheet, rate sheets and notes from past deals. Each RM does it differently, so pricing is inconsistent and hard to explain to credit. They want one guided tool that applies the pricing grid and explains the recommendation; the RM makes the final call.",volume:400,minutes:30,people:40,errorRate:"medium",inputType:"mixed",systems:"Pricing spreadsheet, Rate sheets",api:"no",rulesStability:"some",customerData:true,customerFacing:false,moneyDecision:false,writesSOR:false,humanApproval:true,status:"Submitted"},
+  {name:"Quarterly team offsite planning",workScope:"individual",mainEffort:"handoffs",consistentOutput:false,lob:"Technology",submitter:"IT PMO",description:"Plan the agenda, venue and catering for the quarterly technology team offsite. Each offsite is different.",volume:1,minutes:480,people:2,errorRate:"low",inputType:"mixed",systems:"Email",api:"no",rulesStability:"changing",customerData:false,customerFacing:false,moneyDecision:false,writesSOR:false,humanApproval:false,status:"Submitted"}
+];
+
+let state = {items:[],weights:{value:50},model:MODELS[0].id,fin:JSON.parse(JSON.stringify(DEFAULT_FIN))};
+let view = "backlog", currentId = null, sortKey = "priority", sortDir = -1;
+let filters = {lob:"",tier:"",pattern:"",status:""};
+let draft = null, step = 0, suggestions = null, aiBusy = false, charterId = null;
+const CHARTER_STATUSES = ["Approved","In build","Live"];
+
+/* ---------- utilities ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r1 = n => Math.round(n*10)/10;
+const fmt = n => Math.round(n).toLocaleString();
+const money = n => { const neg=n<0, v=Math.abs(n); const t = v>=1e6?"$"+(v/1e6).toFixed(1)+"M":v>=1000?"$"+Math.round(v/1000)+"K":"$"+Math.round(v); return neg?"-"+t:t; };
+const pay = m => !isFinite(m)?"No payback":m<1?"Under 1 mo":Math.round(m)+" mo";
+const uid = () => "u"+Math.random().toString(36).slice(2,9);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2400)}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(s&&Array.isArray(s.items)){state=Object.assign(state,s);if(!state.fin||!state.fin.patterns)state.fin=JSON.parse(JSON.stringify(DEFAULT_FIN));return}}catch(e){}
+  resetSample(false);
+}
+function resetSample(notify){
+  state.items = SEED.map((s,i)=>Object.assign({id:uid(),created:new Date(Date.now()-(SEED.length-i)*86400000).toISOString(),notes:[],ai:null,gov:null},JSON.parse(JSON.stringify(s))));
+  save(); if(notify) toast("Sample data restored");
+}
+function sysList(s){return String(s||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)}
+
+/* ---------- rules engine ---------- */
+function compute(it, w){
+  w = w || state.weights;
+  const hours = (Number(it.volume)||0)*(Number(it.minutes)||0)/60;
+  const nSys = sysList(it.systems).length;
+
+  let tier=3; const tr=[];
+  if(it.customerFacing){tier=1;tr.push("Output reaches customers")}
+  if(it.moneyDecision){tier=1;tr.push("Decides on money or credit")}
+  if(it.writesSOR && !it.humanApproval){tier=1;tr.push("Writes to a system of record with no human approval")}
+  if(tier>1){
+    if(it.customerData){tier=2;tr.push("Touches customer personal data")}
+    if(it.writesSOR){tier=2;tr.push("Writes to a system of record, with a person approving")}
+  }
+  if(tier===3) tr.push("Internal only, no customer data, read-only access");
+
+  let pattern, pr=[];
+  if(hours<20){pattern="Not a good AI candidate";pr.push(`Only about ${fmt(hours)} hours a month, below the 20-hour threshold`)}
+  else if(it.rulesStability==="changing" && it.inputType!=="emails"){pattern="Not a good AI candidate";pr.push("Rules are changing or unclear, so there is nothing stable to automate yet")}
+  else if(it.workScope==="individual" && it.mainEffort==="reading" && !it.writesSOR && !it.customerFacing && !it.moneyDecision){
+    pattern="Existing GenAI tool";pr.push("Each person does this on their own and reviews the output");pr.push("Reading, summarizing or drafting work that an approved tool like Copilot or Claude handles today");pr.push("No changes to any system, so nothing needs to be built");
+  }
+  else if(it.mainEffort==="handoffs"){pattern="Workflow automation";pr.push("Most time goes to routing, approvals and chasing status, not judgment");pr.push("A workflow tool such as Power Automate or ServiceNow fixes the handoffs without AI")}
+  else if(it.inputType==="documents"){pattern="IDP";pr.push("Work starts from documents or scanned images");pr.push("Fields need extracting and validating before any downstream step")}
+  else if(it.mainEffort==="keying" || (it.inputType==="structured" && it.rulesStability==="stable" && nSys<3)){pattern="RPA";pr.push("Repetitive copying or keying of data with fixed rules");pr.push(`Steps run across ${nSys||1} existing system${nSys>1?"s":""}`)}
+  else if(it.workScope==="team" && it.consistentOutput && !it.writesSOR){pattern="AI-powered tool";pr.push("A team repeats the same task and needs a consistent format or scoring");pr.push("Only reads data or uploaded files, so a small purpose-built app is enough");pr.push("AI assists inside the tool while people make the final call")}
+  else {
+    pattern="Agent";
+    if(it.inputType==="emails")pr.push("Inputs are unstructured text that needs reading and judgment");
+    if(it.inputType==="mixed")pr.push("Inputs are a mix of formats");
+    if(nSys>=3)pr.push(`Spans ${nSys} systems`);
+    if(it.rulesStability==="some")pr.push("Steps involve some judgment, not a fixed script");
+    if(it.writesSOR)pr.push("Needs to act in systems, not only advise");
+    if(!pr.length)pr.push("Needs judgment across systems that simpler patterns cannot cover");
+  }
+
+  const F = state.fin, pc = F.patterns[pattern]||{build:0,run:0,share:0};
+  const rate = Number(F.rates[it.lob])||60;
+  const labor = hours*12*rate*(pc.share/100);
+  const losses = Math.max(0,Number(it.avoidableLosses)||0);
+  const net = labor + losses - pc.run;
+  const payback = net>0 ? pc.build/(net/12) : Infinity;
+  const fin = {rate,share:pc.share,labor,losses,run:pc.run,build:pc.build,net,payback};
+
+  const vs = net<10000?1:net<50000?2:net<150000?3:net<300000?4:5;
+  let value = vs; const vr = [`Net benefit ${money(net)} a year: base score ${vs}`];
+  if(it.customerFacing){value+=.5;vr.push("Customer-facing: +0.5")}
+  if(it.errorRate==="high"){value+=.5;vr.push("High error or rework rate: +0.5")}
+  if(it.lob==="Risk & Compliance"){value+=.5;vr.push("Regulatory exposure: +0.5")}
+  value = Math.min(5,value);
+
+  const noApi = pattern==="Existing GenAI tool"||pattern==="AI-powered tool";
+  const inS = {structured:5,mixed:3,documents:3,emails:2}[it.inputType]||1;
+  const ruS = {stable:5,some:3,changing:1}[it.rulesStability]||1;
+  const apS = noApi?5:({yes:5,no:3,unknown:2}[it.api]||1);
+  const feas = r1((inS+ruS+apS)/3);
+  const fr = [`Inputs (${INPUTS[it.inputType]||"not given"}): ${inS}`,`Rules (${RULES[it.rulesStability]||"not given"}): ${ruS}`,noApi?`System APIs: not needed for this pattern: ${apS}`:`System APIs (${API[it.api]||"not given"}): ${apS}`];
+  const a = 2*w.value/100, b = 2-a;
+  const priority = r1(Math.pow(value,a)*Math.pow(feas,b));
+
+  const flags=[];
+  if(!pattern.startsWith("Not") && (net<=0 || payback>24)) flags.push(net<=0?"Running cost is higher than the savings. Needs a business case before approval.":`Payback is about ${Math.round(payback)} months, over the 24-month limit. Needs a business case before approval.`);
+  if(losses>0) flags.push(`Includes ${money(losses)} a year of avoidable losses estimated by the submitter. Verify in triage.`);
+  if(it.api==="unknown" && !noApi) flags.push("API availability is unknown, so feasibility may be overstated.");
+  if(tier===1 && !it.humanApproval) flags.push("Tier 1 use case with no human approval step. Add one before build.");
+  if(String(it.description||"").length<120) flags.push("Description is thin. Ask the submitter for the current steps.");
+  if(!nSys) flags.push("No systems listed.");
+  if(pattern==="Agent" && tier===1) flags.push("Customer-facing agent: needs model risk review and a fallback to a human.");
+  return {hours,value:r1(value),feas,priority,tier,pattern,vr,fr,tr,pr,flags,fin};
+}
+function prettyTier(t){return `<span class="badge t${t}">Tier ${t}</span>`}
+function prettyPat(p){return `<span class="badge pat ${p.startsWith("Not")?"none":""}">${esc(p)}</span>`}
+
+/* ---------- in-browser AI (WebLLM) ---------- */
+const AI = {engine:null,status:"idle",progress:0,text:"",gpu:null};
+async function checkGPU(){
+  if(AI.gpu!==null) return AI.gpu;
+  try{ AI.gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter()); }catch(e){ AI.gpu=false; }
+  return AI.gpu;
+}
+function setAIPill(){
+  const p=$("#aiPill");
+  if(AI.status==="ready"){p.textContent="AI: ready (in browser)";p.classList.add("ready")}
+  else if(AI.status==="loading"){p.textContent=`AI: loading ${Math.round(AI.progress*100)}%`;p.classList.remove("ready")}
+  else if(AI.status==="error"){p.textContent="AI: unavailable, rules only";p.classList.remove("ready")}
+  else {p.textContent="AI: not loaded";p.classList.remove("ready")}
+}
+async function loadModel(){
+  if(AI.status==="ready"||AI.status==="loading") return AI.status==="ready";
+  if(!(await checkGPU())){AI.status="error";AI.text="This browser has no WebGPU support. Try Chrome or Edge on a laptop with a GPU. All features still work on rules alone.";setAIPill();rerenderAIBits();return false}
+  AI.status="loading";AI.progress=0;AI.text="Starting download...";setAIPill();rerenderAIBits();
+  try{
+    const webllm = await import("https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/+esm");
+    AI.engine = await webllm.CreateMLCEngine(state.model,{initProgressCallback:p=>{AI.progress=p.progress||0;AI.text=p.text||"";setAIPill();updateProgress()}});
+    AI.status="ready";AI.text="Model loaded and cached in this browser.";
+  }catch(e){
+    const msg=String(e&&e.message?e.message:e);
+    AI.status="error";AI.engine=null;
+    AI.text=/fetch|network|Failed to|CSP|blocked|import/i.test(msg)
+      ? "The model download is blocked in this viewer. Open the hosted copy of this page (for example on GitHub Pages) to use the in-browser AI. Every other feature works here on rules alone."
+      : "Model failed to load ("+msg+"). Every feature still works on rules alone.";
+  }
+  setAIPill();rerenderAIBits();return AI.status==="ready";
+}
+function updateProgress(){document.querySelectorAll(".progress i").forEach(i=>i.style.width=Math.round(AI.progress*100)+"%");document.querySelectorAll(".aitext").forEach(t=>t.textContent=AI.text)}
+function rerenderAIBits(){ if(view==="settings"||view==="submit"||view==="detail") render(); }
+function parseJSON(txt){
+  try{return JSON.parse(txt)}catch(e){}
+  const m = String(txt).match(/\{[\s\S]*\}/); if(m){try{return JSON.parse(m[0])}catch(e){}}
+  return null;
+}
+async function askJSON(system,user,maxTokens){
+  const r = await AI.engine.chat.completions.create({messages:[{role:"system",content:system},{role:"user",content:user}],temperature:0.1,max_tokens:maxTokens||500,response_format:{type:"json_object"}});
+  return parseJSON(r.choices[0].message.content);
+}
+const bool = v => v===true||v==="true"||v==="yes" ? true : v===false||v==="false"||v==="no" ? false : null;
+function cleanStr(s,max){s=String(s||"").replace(/\s+/g," ").trim();return s.length>max?s.slice(0,max-1)+"…":s}
+
+async function aiSuggestFields(){
+  const sys = "You read a short description of a bank process and extract facts. Reply with one JSON object and nothing else. Keys: "+
+    "inputType (one of: structured, documents, emails, mixed), rulesStability (one of: stable, some, changing), "+
+    "customerData (true or false: does it touch customer personal data), customerFacing (true or false: does output go directly to customers), "+
+    "moneyDecision (true or false: does it decide on money, credit or approvals), writesSOR (true or false: does it update a core system of record), "+
+    "humanApproval (true or false: does a person approve before changes are made), volumePerMonth (number or null), minutesPerItem (number or null), "+
+    "workScope (one of: individual, team: does each person do this on their own, or does a team follow a shared process), mainEffort (one of: reading, handoffs, keying: is most time spent reading/deciding/writing, on routing/approvals/chasing status, or on copying data between systems), consistentOutput (true or false: must the output follow a consistent format or scoring across people), "+
+    "systems (array of system names mentioned). Use null when the description does not say. Do not guess numbers.";
+  const out = await askJSON(sys,`Process name: ${draft.name}\nDescription: ${draft.description}`,400);
+  if(!out) throw new Error("The model reply was not valid JSON");
+  const s = {};
+  if(out.inputType in INPUTS) s.inputType=out.inputType;
+  if(out.rulesStability in RULES) s.rulesStability=out.rulesStability;
+  if(out.workScope in SCOPE) s.workScope=out.workScope;
+  if(out.mainEffort in EFFORT) s.mainEffort=out.mainEffort;
+  ["customerData","customerFacing","moneyDecision","writesSOR","humanApproval","consistentOutput"].forEach(k=>{const b=bool(out[k]);if(b!==null)s[k]=b});
+  const v=Number(out.volumePerMonth), m=Number(out.minutesPerItem);
+  if(out.volumePerMonth!=null && v>0 && v<1e6 && String(draft.description).match(/\d/)) s.volume=Math.round(v);
+  if(out.minutesPerItem!=null && m>0 && m<1440 && String(draft.description).match(/\d/)) s.minutes=Math.round(m);
+  if(Array.isArray(out.systems)){const l=out.systems.map(x=>cleanStr(x,40)).filter(Boolean).slice(0,6);if(l.length)s.systems=l.join(", ")}
+  return s;
+}
+async function aiExplain(it){
+  const c = compute(it);
+  const sys = "You are an AI delivery lead at a bank. The rules engine has already decided the delivery pattern and risk tier; do not change them and do not invent numbers. "+
+    "Reply with one JSON object: {\"rationale\": \"2 to 3 plain sentences explaining why the pattern fits this process\", \"questions\": [\"3 short questions a reviewer should ask the submitter\"]}.";
+  const user = `Use case: ${it.name}\nLine of business: ${it.lob}\nDescription: ${it.description}\nSystems: ${it.systems}\nDecided pattern: ${c.pattern}\nPattern reasons: ${c.pr.join("; ")}\nRisk tier: ${c.tier} (${c.tr.join("; ")})\nOpen flags: ${c.flags.join(" ")||"none"}`;
+  const out = await askJSON(sys,user,450);
+  if(!out||!out.rationale) throw new Error("The model reply was not usable");
+  const q = Array.isArray(out.questions)?out.questions.map(x=>cleanStr(x,160)).filter(Boolean).slice(0,4):[];
+  return {rationale:cleanStr(out.rationale,700),questions:q,model:state.model,at:new Date().toISOString()};
+}
+async function aiGovernance(it){
+  const c = compute(it);
+  const sys = "You draft governance documentation for an automation at a bank. Be specific to the process, plain and short. Do not invent numbers or system names that are not given. "+
+    "Reply with one JSON object: {\"purpose\": \"1 to 2 sentences\", \"failureHandling\": \"1 to 2 sentences on what happens when the automation fails or is unsure\", \"monitoring\": \"1 to 2 sentences on what is measured and how often\"}.";
+  const user = `Use case: ${it.name}\nDescription: ${it.description}\nSystems: ${it.systems}\nPattern: ${c.pattern}\nRisk tier: ${c.tier}\nHuman approval before changes: ${it.humanApproval?"yes":"no"}`;
+  const out = await askJSON(sys,user,450);
+  if(!out) throw new Error("The model reply was not usable");
+  return {purpose:cleanStr(out.purpose,400),failureHandling:cleanStr(out.failureHandling,400),monitoring:cleanStr(out.monitoring,400),ai:true};
+}
+
+/* ---------- views ---------- */
+function setView(v,id){
+  view=v; if(id) currentId=id;
+  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v===v));
+  $("#navDetail").style.display = currentId && state.items.some(i=>i.id===currentId) ? "" : "none";
+  render(); window.scrollTo(0,0);
+}
+function render(){
+  const app=$("#app");
+  if(view==="backlog") app.innerHTML=renderBacklog();
+  else if(view==="submit") app.innerHTML=renderSubmit();
+  else if(view==="detail") app.innerHTML=renderDetail();
+  else if(view==="charters") app.innerHTML=renderCharters();
+  else app.innerHTML=renderSettings();
+  bind();
+}
+
+function scored(){return state.items.map(it=>Object.assign({},it,{c:compute(it)}))}
+function renderBacklog(){
+  let rows = scored();
+  const f=filters;
+  rows = rows.filter(r=>(!f.lob||r.lob===f.lob)&&(!f.tier||String(r.c.tier)===f.tier)&&(!f.pattern||r.c.pattern===f.pattern)&&(!f.status||r.status===f.status));
+  const key = r => ({priority:r.c.priority,name:r.name.toLowerCase(),lob:r.lob,pattern:r.c.pattern,tier:r.c.tier,status:STATUSES.indexOf(r.status),value:r.c.value,feas:r.c.feas,hours:r.c.hours,net:r.c.fin.net,payback:isFinite(r.c.fin.payback)?r.c.fin.payback:1e9})[sortKey];
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortDir});
+  const all = scored();
+  const totalHours = all.filter(r=>!r.c.pattern.startsWith("Not")).reduce((s,r)=>s+r.c.hours,0);
+  const totalNet = all.filter(r=>!r.c.pattern.startsWith("Not")&&r.c.fin.net>0).reduce((s,r)=>s+r.c.fin.net,0);
+  const sel=(k,opts,lab)=>`<select data-filter="${k}"><option value="">${lab}</option>${opts.map(o=>`<option value="${esc(o[0])}" ${f[k]===String(o[0])?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+  const th=(k,l,tip,right)=>`<th data-sort="${k}">${l}${tip?`<span class="tip${right?" right":""}" tabindex="0" onclick="event.stopPropagation()" aria-label="What is ${esc(l)}?"><span class="q">?</span><span class="pop">${TIPS[tip]}</span></span>`:""}${sortKey===k?(sortDir<0?" ▼":" ▲"):""}</th>`;
+  return `
+  <div class="card">
+    <div class="row" style="align-items:flex-end">
+      <div class="grow"><h2>Ranked backlog</h2><div class="muted">Priority = Value (1-5) × Feasibility (1-5), so the maximum is 25. Dollar figures are illustrative estimates from the assumptions in Settings. Click a row for detail.</div></div>
+      <button class="btn" data-go="submit">+ Submit a use case</button>
+    </div>
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi"><div class="v">${all.length}</div><div class="l">Use cases</div></div>
+      <div class="kpi"><div class="v">${all.filter(r=>r.c.tier===1).length}</div><div class="l">Tier 1 (high risk)</div></div>
+      <div class="kpi"><div class="v">${all.filter(r=>r.status==="Submitted"||r.status==="Triage").length}</div><div class="l">Awaiting decision</div></div>
+      <div class="kpi"><div class="v">${fmt(totalHours)}</div><div class="l">Hours/month in scope</div></div>
+      <div class="kpi"><div class="v">${money(totalNet)}</div><div class="l">Est. net benefit per year</div></div>
+    </div>
+    <div class="filters">
+      ${sel("lob",LOB.map(x=>[x,x]),"All lines of business")}
+      ${sel("tier",[["1","Tier 1"],["2","Tier 2"],["3","Tier 3"]],"All tiers")}
+      ${sel("pattern",PATTERNS.map(x=>[x,x]),"All patterns")}
+      ${sel("status",STATUSES.map(x=>[x,x]),"All statuses")}
+    </div>
+    ${rows.length?`<div class="tblwrap"><table class="bl"><thead><tr><th>#</th>${th("priority","Priority (out of 25)","priority")}${th("name","Use case")}${th("lob","Line of business","lob")}${th("pattern","Pattern","pattern")}${th("tier","Risk tier","tier",true)}${th("hours","Hours/mo","hours",true)}${th("net","Net/yr","net",true)}${th("payback","Payback","payback",true)}${th("status","Status","status",true)}</tr></thead><tbody>
+    ${rows.map((r,i)=>`<tr data-open="${r.id}"><td class="muted">${i+1}</td><td><div class="prio">${r.c.priority}<span class="muted" style="font-weight:400;font-size:12px"> / 25</span></div><div class="bar"><i style="width:${r.c.priority/25*100}%"></i></div></td><td class="nm"><b>${esc(r.name)}</b><div class="muted">${esc(r.submitter)}</div></td><td>${esc(r.lob)}</td><td>${prettyPat(r.c.pattern)}</td><td>${prettyTier(r.c.tier)}</td><td>${fmt(r.c.hours)}</td><td style="white-space:nowrap">${r.c.pattern.startsWith("Not")?'<span class="muted">n/a</span>':money(r.c.fin.net)}</td><td style="white-space:nowrap">${r.c.pattern.startsWith("Not")?'<span class="muted">n/a</span>':`<span style="color:${r.c.fin.payback>24?"var(--t1)":"inherit"}">${pay(r.c.fin.payback)}</span>`}</td><td><span class="badge st">${esc(r.status)}</span></td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty">No use cases match these filters.</div>`}
+  </div>
+  <div class="card"><h3>Value vs. feasibility</h3><div class="muted">Top right = quick wins. Dot color = risk tier. Click a dot to open it.</div>${matrix(all)}</div>`;
+}
+function matrix(rows){
+  const W=640,H=380,p={l:56,r:20,t:16,b:44};
+  const x=v=>p.l+(v-1)/4*(W-p.l-p.r), y=v=>H-p.b-(v-1)/4*(H-p.t-p.b);
+  const col={1:"#D92D20",2:"#DC6803",3:"#079455"};
+  const mx=x(3),my=y(3);
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin-top:8px" role="img" aria-label="Value versus feasibility matrix">`;
+  g+=`<rect x="${mx}" y="${p.t}" width="${W-p.r-mx}" height="${my-p.t}" fill="#E8F5F2"/>`;
+  g+=`<rect x="${p.l}" y="${p.t}" width="${W-p.l-p.r}" height="${H-p.t-p.b}" fill="none" stroke="#C9D3DE"/>`;
+  g+=`<line x1="${mx}" y1="${p.t}" x2="${mx}" y2="${H-p.b}" stroke="#C9D3DE" stroke-dasharray="4 4"/><line x1="${p.l}" y1="${my}" x2="${W-p.r}" y2="${my}" stroke="#C9D3DE" stroke-dasharray="4 4"/>`;
+  g+=`<text x="${W-p.r-8}" y="${p.t+18}" text-anchor="end" font-size="12" fill="#0E8C7F" font-weight="600">Quick wins</text>`;
+  g+=`<text x="${p.l+8}" y="${p.t+18}" font-size="12" fill="#5B6675">High value, harder</text>`;
+  g+=`<text x="${W-p.r-8}" y="${H-p.b-8}" text-anchor="end" font-size="12" fill="#5B6675">Easy, lower value</text>`;
+  g+=`<text x="${p.l+8}" y="${H-p.b-8}" font-size="12" fill="#5B6675">Deprioritize</text>`;
+  for(let i=1;i<=5;i++){g+=`<text x="${x(i)}" y="${H-p.b+16}" text-anchor="middle" font-size="11" fill="#5B6675">${i}</text><text x="${p.l-10}" y="${y(i)+4}" text-anchor="end" font-size="11" fill="#5B6675">${i}</text>`}
+  g+=`<text x="${(p.l+W-p.r)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#1C2430">Feasibility</text>`;
+  g+=`<text x="16" y="${(p.t+H-p.b)/2}" font-size="12" fill="#1C2430" transform="rotate(-90 16 ${(p.t+H-p.b)/2})" text-anchor="middle">Value</text>`;
+  const ranked = rows.slice().sort((a,b)=>b.c.priority-a.c.priority);
+  const placed=[];
+  ranked.forEach((r,i)=>{
+    let cx=x(r.c.feas), cy=y(r.c.value);
+    let n=0; while(placed.some(p=>Math.hypot(p[0]-cx,p[1]-cy)<24) && n<12){n++; const ang=n*1.1, rad=14+n*3; cx=x(r.c.feas)+Math.cos(ang)*rad; cy=y(r.c.value)+Math.sin(ang)*rad}
+    cx=Math.max(p.l+12,Math.min(W-p.r-12,cx)); cy=Math.max(p.t+12,Math.min(H-p.b-12,cy)); placed.push([cx,cy]);
+    g+=`<g data-open="${r.id}" style="cursor:pointer"><title>#${i+1} ${esc(r.name)}: value ${r.c.value}, feasibility ${r.c.feas}, priority ${r.c.priority}</title><circle cx="${cx}" cy="${cy}" r="11" fill="${col[r.c.tier]}" stroke="#fff" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i+1}</text></g>`;
+  });
+  g+=`</svg>`;
+  const key=`<ol style="margin:8px 0 0;padding-left:22px;font-size:13px;min-width:230px">${ranked.map(r=>`<li data-open="${r.id}" style="cursor:pointer;margin:4px 0">${esc(r.name)} <span class="muted">${r.c.priority}</span></li>`).join("")}</ol>`;
+  return `<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 520px">${g}</div>${key}</div><div class="legend"><span style="--c:#D92D20">Tier 1</span><span style="--c:#DC6803">Tier 2</span><span style="--c:#079455">Tier 3</span><span style="--c:transparent">Number = backlog rank</span></div>`;
+}
+
+/* ---------- submit wizard ---------- */
+const STEP_NAMES=["Basics","Volume, effort and cost","Inputs and systems","Data and customer impact"];
+function newDraft(){return {name:"",lob:"",submitter:"",description:"",volume:"",minutes:"",people:"",errorRate:"medium",workScope:"",mainEffort:"",consistentOutput:null,avoidableLosses:"",inputType:"",systems:"",api:"",rulesStability:"",customerData:null,customerFacing:null,moneyDecision:null,writesSOR:null,humanApproval:null,aiFields:[]}}
+function aiTag(k){return draft.aiFields.includes(k)?` <span class="badge aib">AI suggested</span>`:""}
+function ynField(k,label,help){
+  return `<label class="f">${label}${aiTag(k)}</label>${help?`<div class="muted" style="margin:-2px 0 6px">${help}</div>`:""}
+  <div class="yn"><label><input type="radio" name="${k}" value="true" ${draft[k]===true?"checked":""}> Yes</label><label><input type="radio" name="${k}" value="false" ${draft[k]===false?"checked":""}> No</label></div><div class="err" id="e_${k}"></div>`;
+}
+function selField(k,label,opts){return `<label class="f">${label}${aiTag(k)}</label><select data-d="${k}"><option value="">Choose...</option>${Object.entries(opts).map(([v,l])=>`<option value="${v}" ${draft[k]===v?"selected":""}>${esc(l)}</option>`).join("")}</select><div class="err" id="e_${k}"></div>`}
+function renderSubmit(){
+  if(!draft) draft=newDraft();
+  const d=draft;
+  let body="";
+  if(step===0){
+    body=`<div class="row"><div class="grow"><label class="f">Use case name</label><input type="text" data-d="name" value="${esc(d.name)}" placeholder="e.g. Overdraft fee refund requests"><div class="err" id="e_name"></div></div>
+    <div class="grow"><label class="f">Line of business</label><select data-d="lob"><option value="">Choose...</option>${LOB.map(l=>`<option ${d.lob===l?"selected":""}>${l}</option>`).join("")}</select><div class="err" id="e_lob"></div></div></div>
+    <label class="f">Submitted by (team)</label><input type="text" data-d="submitter" value="${esc(d.submitter)}" placeholder="e.g. Deposit Operations"><div class="err" id="e_submitter"></div>
+    <label class="f">How is this process done today?</label><div class="muted" style="margin-bottom:6px">Describe the steps, the inputs, the systems used and where things go wrong. The more detail, the better the AI suggestions.</div>
+    <textarea data-d="description" placeholder="Customers email the bank to request a refund of an overdraft fee...">${esc(d.description)}</textarea><div class="err" id="e_description"></div>`;
+  } else if(step===1){
+    body=`<div class="row"><div class="grow"><label class="f">Items handled per month${aiTag("volume")}</label><input type="number" min="0" data-d="volume" value="${esc(d.volume)}"><div class="err" id="e_volume"></div></div>
+    <div class="grow"><label class="f">Minutes per item${aiTag("minutes")}</label><input type="number" min="0" data-d="minutes" value="${esc(d.minutes)}"><div class="err" id="e_minutes"></div></div></div>
+    <div class="row"><div class="grow"><label class="f">People involved</label><input type="number" min="0" data-d="people" value="${esc(d.people)}"></div>
+    <div class="grow">${selField("errorRate","Error or rework rate",ERR)}</div></div>
+    <div class="row"><div class="grow">${selField("workScope","Who does this work?",SCOPE)}</div><div class="grow">${selField("mainEffort","What takes the most time?",EFFORT)}</div></div>
+    ${ynField("consistentOutput","Does the output need a consistent format or scoring across people?")}
+    <label class="f">Avoidable losses per year, in dollars (optional)</label><div class="muted" style="margin:-2px 0 6px">Money lost today that the fix could prevent, such as chargebacks, write-offs, fines or missed fees. Leave blank if unknown. Labor savings are estimated for you.</div>
+    <input type="number" min="0" data-d="avoidableLosses" value="${esc(d.avoidableLosses)}" placeholder="e.g. 50000">`;
+  } else if(step===2){
+    body=`${selField("inputType","What does the work start from?",INPUTS)}
+    <label class="f">Systems touched${aiTag("systems")}</label><input type="text" data-d="systems" value="${esc(d.systems)}" placeholder="Comma separated, e.g. CRM, Core banking"><div class="err" id="e_systems"></div>
+    <div class="row"><div class="grow">${selField("api","Do those systems have APIs?",API)}</div><div class="grow">${selField("rulesStability","How stable are the rules?",RULES)}</div></div>`;
+  } else {
+    body=`${ynField("customerData","Does it touch customer personal data?")}
+    ${ynField("customerFacing","Does the output go directly to customers?")}
+    ${ynField("moneyDecision","Does it decide on money, credit or approvals?")}
+    ${ynField("writesSOR","Does it update a core system of record?")}
+    ${ynField("humanApproval","Does a person approve before changes are made?")}`;
+  }
+  const pv = compute(Object.assign({},d,{volume:+d.volume||0,minutes:+d.minutes||0}));
+  const showPv = step>=1;
+  return `<div class="card">
+    <h2>Submit a use case</h2><div class="muted">Four short steps. Scores, tier and pattern are calculated by rules as you go.</div>
+    <div class="steps" style="margin-top:14px">${STEP_NAMES.map((n,i)=>`<div class="${i===step?"on":i<step?"done":""}">${i+1}. ${n}</div>`).join("")}</div>
+    ${step===0?aiPanel():""}
+    ${body}
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <div>${step>0?`<button class="btn sec" id="back">Back</button>`:""} <button class="btn sec" id="clearDraft">Clear form</button></div>
+      <button class="btn" id="next">${step<3?"Next":"Submit use case"}</button>
+    </div>
+  </div>
+  ${showPv?`<div class="preview"><h3>Live preview</h3><div class="kpis">
+    <div class="kpi"><div class="v">${pv.value}</div><div class="l">Value (1-5)</div></div>
+    <div class="kpi"><div class="v">${pv.feas}</div><div class="l">Feasibility (1-5)</div></div>
+    <div class="kpi"><div class="v">${pv.priority}</div><div class="l">Priority (out of 25)</div></div>
+    <div class="kpi"><div class="v">${step>=2?money(pv.fin.net):"n/a"}</div><div class="l">Est. net benefit/yr</div></div>
+    <div class="kpi"><div class="l">Risk tier</div><div style="margin-top:6px">${step>=3?prettyTier(pv.tier):'<span class="muted">after step 4</span>'}</div></div>
+    <div class="kpi"><div class="l">Pattern</div><div style="margin-top:6px">${step>=2?prettyPat(pv.pattern):'<span class="muted">after step 3</span>'}</div></div>
+  </div></div>`:""}`;
+}
+function aiPanel(){
+  let inner;
+  if(aiBusy) inner=`<div class="muted">Reading the description...</div>`;
+  else if(AI.status==="loading") inner=`<div class="muted aitext">${esc(AI.text)}</div><div class="progress"><i style="width:${Math.round(AI.progress*100)}%"></i></div>`;
+  else if(AI.status==="error") inner=`<div class="muted">${esc(AI.text)}</div>`;
+  else inner=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ai" id="suggestBtn">${AI.status==="ready"?"Suggest the rest with AI":"Load AI model and suggest"}</button>
+     <span class="muted">${AI.status==="ready"?"Model ready. Runs on this laptop and nothing is sent anywhere.":"First use downloads about 1 GB, then it is cached in this browser."}</span></div>`;
+  let sug="";
+  if(suggestions){
+    const keys=Object.keys(suggestions);
+    const lab={workScope:"Who does the work",mainEffort:"Most time spent on",consistentOutput:"Consistent output needed",inputType:"Input type",rulesStability:"Rules",customerData:"Customer personal data",customerFacing:"Customer-facing output",moneyDecision:"Money or credit decision",writesSOR:"Updates system of record",humanApproval:"Human approval before changes",volume:"Items per month",minutes:"Minutes per item",systems:"Systems"};
+    const val=(k,v)=>k==="workScope"?SCOPE[v]:k==="mainEffort"?EFFORT[v]:k==="inputType"?INPUTS[v]:k==="rulesStability"?RULES[v]:typeof v==="boolean"?(v?"Yes":"No"):v;
+    sug = keys.length?`<div class="sug"><div class="row" style="justify-content:space-between;align-items:center"><b>AI suggestions</b><button class="btn sm ai" id="applyAll">Apply all</button></div>
+      <div class="muted" style="margin:2px 0 6px">Review each one. You can still change any field in the next steps.</div>
+      ${keys.map(k=>`<div class="it"><span>${lab[k]}: <b>${esc(val(k,suggestions[k]))}</b></span><button class="btn sm sec" data-apply="${k}">Apply</button></div>`).join("")}</div>`
+      :`<div class="sug">The model could not pull clear facts from this description. Add more detail or fill the steps by hand.</div>`;
+  }
+  return `<div class="aibox"><div style="font-weight:600;color:var(--ai);margin-bottom:4px">Save time: let AI fill in steps 2 to 4</div>
+    <div style="font-size:14px;margin-bottom:10px">Write how the process works today in the description below, then click the button. A small AI model running in this browser reads it and suggests answers for volume, who does the work, inputs, systems and customer impact, so you answer fewer questions and the delivery team gets consistent data. Every suggestion is labeled and needs your approval, and nothing leaves this computer.</div>
+    ${inner}${sug}</div>`;
+}
+function validateStep(){
+  const d=draft, e={};
+  if(step===0){
+    if(!d.name.trim()) e.name="Enter a name.";
+    if(!d.lob) e.lob="Choose a line of business.";
+    if(!d.submitter.trim()) e.submitter="Enter the submitting team.";
+    if(d.description.trim().length<40) e.description="Describe the process in at least 40 characters.";
+  } else if(step===1){
+    if(!(+d.volume>0)) e.volume="Enter a number above zero.";
+    if(!(+d.minutes>0)) e.minutes="Enter a number above zero.";
+    if(!d.workScope) e.workScope="Choose one.";
+    if(!d.mainEffort) e.mainEffort="Choose one.";
+    if(d.consistentOutput===null) e.consistentOutput="Choose yes or no.";
+  } else if(step===2){
+    if(!d.inputType) e.inputType="Choose one.";
+    if(!d.systems.trim()) e.systems="List at least one system.";
+    if(!d.api) e.api="Choose one.";
+    if(!d.rulesStability) e.rulesStability="Choose one.";
+  } else {
+    ["customerData","customerFacing","moneyDecision","writesSOR","humanApproval"].forEach(k=>{if(d[k]===null) e[k]="Choose yes or no."});
+  }
+  document.querySelectorAll(".err").forEach(x=>x.textContent="");
+  Object.entries(e).forEach(([k,m])=>{const el=$("#e_"+k);if(el)el.textContent=m});
+  return !Object.keys(e).length;
+}
+function submitDraft(){
+  const d=draft;
+  const it={id:uid(),created:new Date().toISOString(),name:d.name.trim(),lob:d.lob,submitter:d.submitter.trim(),description:d.description.trim(),volume:+d.volume,minutes:+d.minutes,people:+d.people||0,errorRate:d.errorRate||"medium",workScope:d.workScope,mainEffort:d.mainEffort,consistentOutput:d.consistentOutput,avoidableLosses:+d.avoidableLosses||0,inputType:d.inputType,systems:d.systems.trim(),api:d.api,rulesStability:d.rulesStability,customerData:d.customerData,customerFacing:d.customerFacing,moneyDecision:d.moneyDecision,writesSOR:d.writesSOR,humanApproval:d.humanApproval,status:"Submitted",notes:[],ai:null,gov:null,aiFields:d.aiFields.slice()};
+  state.items.push(it); save(); draft=null; step=0; suggestions=null;
+  toast("Use case submitted and scored"); setView("detail",it.id);
+}
+
+/* ---------- detail ---------- */
+function renderDetail(){
+  const it=state.items.find(i=>i.id===currentId);
+  if(!it) return `<div class="card empty">Pick a use case from the backlog.</div>`;
+  const c=compute(it);
+  const rank = scored().sort((a,b)=>b.c.priority-a.c.priority).findIndex(r=>r.id===it.id)+1;
+  const aiBlock = it.ai ? `<p style="margin:6px 0">${esc(it.ai.rationale)}</p>${it.ai.questions.length?`<b style="font-size:14px">Questions for the submitter</b><ul class="r">${it.ai.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:""}<div class="muted" style="margin-top:6px">Generated in this browser by ${esc(it.ai.model)}. The rules decided the pattern and tier.</div>`
+    : `<p style="margin:6px 0" class="muted">${esc(ruleRationale(it,c))}</p>`;
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div class="muted">${esc(it.lob)} · ${esc(it.submitter)} · rank #${rank} of ${state.items.length}</div><h2 style="font-size:22px;margin-top:2px">${esc(it.name)}</h2>
+      <div style="display:flex;gap:6px;margin-top:6px">${prettyPat(c.pattern)} ${prettyTier(c.tier)} <span class="badge st">${esc(it.status)}</span></div></div>
+      <div class="kpis"><div class="kpi"><div class="v">${c.priority}</div><div class="l">Priority (out of 25)</div></div><div class="kpi"><div class="v">${c.value}</div><div class="l">Value</div></div><div class="kpi"><div class="v">${c.feas}</div><div class="l">Feasibility</div></div><div class="kpi"><div class="v">${c.pattern.startsWith("Not")?"n/a":money(c.fin.net)}</div><div class="l">Net benefit/yr</div></div><div class="kpi"><div class="v">${c.pattern.startsWith("Not")?"n/a":pay(c.fin.payback)}</div><div class="l">Payback</div></div></div>
+    </div>
+    ${c.flags.map(f=>`<div class="flag">⚠ ${esc(f)}</div>`).join("")}
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Submission</h3><p style="margin:0 0 12px;font-size:14px">${esc(it.description)}</p>
+      <div class="kv"><div>Volume</div><div>${fmt(it.volume)} per month × ${it.minutes} min${it.aiFields&&it.aiFields.some(k=>k==="volume"||k==="minutes")?' <span class="badge aib">AI suggested</span>':""}</div>
+      <div>Hours in scope</div><div>${fmt(c.hours)} per month</div>
+      <div>Who does the work</div><div>${esc(SCOPE[it.workScope]||"Not given")}</div><div>Most time spent on</div><div>${esc(EFFORT[it.mainEffort]||"Not given")}</div><div>Consistent output needed</div><div>${it.consistentOutput==null?"Not given":it.consistentOutput?"Yes":"No"}</div>
+      <div>Avoidable losses (submitter)</div><div>${it.avoidableLosses?money(it.avoidableLosses)+" per year":"None given"}</div>
+      <div>People involved</div><div>${it.people||"Not given"}</div><div>Error rate</div><div>${ERR[it.errorRate]||"Not given"}</div>
+      <div>Inputs</div><div>${esc(INPUTS[it.inputType])}</div><div>Systems</div><div>${esc(it.systems)}</div><div>APIs</div><div>${API[it.api]}</div><div>Rules</div><div>${RULES[it.rulesStability]}</div>
+      <div>Customer data</div><div>${it.customerData?"Yes":"No"}</div><div>Customer-facing</div><div>${it.customerFacing?"Yes":"No"}</div><div>Money or credit decision</div><div>${it.moneyDecision?"Yes":"No"}</div><div>Updates system of record</div><div>${it.writesSOR?"Yes":"No"}</div><div>Human approval</div><div>${it.humanApproval?"Yes":"No"}</div></div>
+    </div>
+    <div class="card"><h3>Why it scored this way</h3>
+      <b style="font-size:14px">Value ${c.value}</b><ul class="r">${c.vr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b style="font-size:14px;display:block;margin-top:10px">Feasibility ${c.feas}</b><ul class="r">${c.fr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b style="font-size:14px;display:block;margin-top:10px">Risk tier ${c.tier}</b><ul class="r">${c.tr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b style="font-size:14px;display:block;margin-top:10px">Pattern: ${esc(c.pattern)}</b><ul class="r">${c.pr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b style="font-size:14px;display:block;margin-top:10px">Financial estimate</b>
+      ${c.pattern.startsWith("Not")?`<p class="muted" style="margin:4px 0">No estimate: the rules do not recommend building this.</p>`:`<table class="fin"><tbody>
+        <tr><td>Labor savings: ${fmt(c.hours)} hrs × 12 × $${c.fin.rate}/hr × ${c.fin.share}% freed</td><td>${money(c.fin.labor)}</td></tr>
+        <tr><td>Avoidable losses (submitter estimate)</td><td>${money(c.fin.losses)}</td></tr>
+        <tr><td>Running cost per year</td><td>-${money(c.fin.run)}</td></tr>
+        <tr class="tot"><td>Net benefit per year</td><td>${money(c.fin.net)}</td></tr>
+        <tr><td>Build cost (one time)</td><td>${money(c.fin.build)}</td></tr>
+        <tr class="tot"><td>Payback</td><td>${pay(c.fin.payback)}</td></tr></tbody></table>
+        <div class="muted">Illustrative assumptions for ${/^([AEIOU]|RPA)/.test(c.pattern)?"an":"a"} ${esc(c.pattern)} build, editable in Settings.</div>`}
+    </div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Recommendation rationale</h3>
+    ${aiButton("explainBtn", it.ai?"Regenerate with AI":"Explain with AI")}</div>${aiStatusLine()}${aiBlock}</div>
+  <div class="grid2">
+    <div class="card"><h3>Triage</h3><label class="f" style="margin-top:0">Status</label><select id="statusSel">${STATUSES.map(s=>`<option ${it.status===s?"selected":""}>${s}</option>`).join("")}</select>
+      <label class="f">Add a triage note</label><textarea id="noteTxt" style="min-height:70px" placeholder="e.g. Confirm API access with the CRM team"></textarea><div class="err" id="e_note"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="addNote">Add note</button><button class="btn sm sec" id="delItem">Delete use case</button></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">${CHARTER_STATUSES.includes(it.status)?`<button class="btn sm" id="openCharter">Open project charter</button>`:`<span class="muted">A project charter becomes available once the status is set to Approved.</span>`}</div>
+      ${(it.notes||[]).slice().reverse().map(n=>`<div class="note">${esc(n.text)}<div class="muted">${new Date(n.at).toLocaleString()}</div></div>`).join("")}
+    </div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Governance card</h3><div style="display:flex;gap:6px">${it.gov?`<button class="btn sm sec" id="exportGov">Export</button>`:""}<button class="btn sm" id="draftGov">${it.gov?"Redraft":"Draft governance card"}</button></div></div>
+      ${it.gov?govCard(it,c):`<p class="muted">Creates a standard governance record for this automation from the submission. ${AI.status==="ready"?"The AI model will draft the narrative fields.":"Load the AI model in Settings to have it draft the narrative fields; otherwise they are marked to be completed."}</p>`}
+    </div>
+  </div>`;
+}
+function ruleRationale(it,c){
+  if(c.pattern.startsWith("Not")) return `The rules do not recommend automating this now. ${c.pr.join(". ")}.`;
+  const nm={"IDP":"Intelligent Document Processing","RPA":"an RPA bot","Agent":"an AI agent","Existing GenAI tool":"using an existing approved GenAI tool","Workflow automation":"workflow automation","AI-powered tool":"a small AI-powered tool"}[c.pattern];
+  return `The rules recommend ${nm} because: ${c.pr.join("; ").toLowerCase()}. As a Tier ${c.tier} use case it ${c.tier===1?"needs model risk review and a human fallback":c.tier===2?"needs data controls and a named approver":"can follow the standard delivery path"}.`;
+}
+function aiButton(id,label){
+  if(AI.status==="error") return `<span class="muted">AI unavailable, rules only</span>`;
+  if(AI.status==="loading") return `<span class="muted">Loading model ${Math.round(AI.progress*100)}%</span>`;
+  return `<button class="btn sm ai" id="${id}" ${aiBusy?"disabled":""}>${aiBusy?"Working...":(AI.status==="ready"?label:"Load AI model and "+label.replace(" with AI","").replace(/^\w/,ch=>ch.toLowerCase()))}</button>`;
+}
+function aiStatusLine(){return AI.status==="loading"?`<div class="progress"><i style="width:${Math.round(AI.progress*100)}%"></i></div><div class="muted aitext">${esc(AI.text)}</div>`:""}
+function govCard(it,c){
+  const g=it.gov, tbd=`<span class="tbd">To be completed</span>`;
+  const approvals = it.humanApproval ? "A person approves before any change is written to "+esc(sysList(it.systems)[0]||"the system") : (it.writesSOR?`<span class="tbd">None defined</span>`:"Not required (read-only)");
+  const gaps=[];
+  if(c.tier===1 && !it.humanApproval) gaps.push("Tier 1 with no human approval step.");
+  if(it.writesSOR && !it.humanApproval) gaps.push("Writes to a system of record without approval.");
+  if(!g.failureHandling) gaps.push("Failure handling is not defined.");
+  if(!g.monitoring) gaps.push("Monitoring plan is not defined.");
+  if(c.tier===1) gaps.push("Model risk review must be scheduled before build.");
+  return `<div class="gov">
+    <div class="kv">
+      <div>Purpose</div><div>${g.purpose?esc(g.purpose):tbd}${g.ai&&g.purpose?' <span class="badge aib">AI draft</span>':""}</div>
+      <div>Pattern</div><div>${esc(c.pattern)}</div>
+      <div>Systems and data</div><div>${esc(it.systems)}${it.customerData?"; customer personal data":""}</div>
+      <div>Risk tier</div><div>Tier ${c.tier}${c.tier===1?" (model risk review)":""}</div>
+      <div>Human approval points</div><div>${approvals}</div>
+      <div>Failure handling</div><div>${g.failureHandling?esc(g.failureHandling):tbd}${g.ai&&g.failureHandling?' <span class="badge aib">AI draft</span>':""}</div>
+      <div>Monitoring plan</div><div>${g.monitoring?esc(g.monitoring):tbd}${g.ai&&g.monitoring?' <span class="badge aib">AI draft</span>':""}</div>
+      <div>Estimated value</div><div>${money(c.fin.net)} net per year, payback ${pay(c.fin.payback)} (illustrative)</div>
+      <div>Business owner</div><div>${esc(it.submitter)}</div>
+      <div>Review cadence</div><div>${c.tier===1?"Quarterly":c.tier===2?"Semi-annual":"Annual"}</div>
+    </div>
+    ${gaps.length?`<div style="margin-top:12px"><b style="font-size:14px">Gaps to close</b>${gaps.map(x=>`<div class="flag">⚠ ${esc(x)}</div>`).join("")}</div>`:`<div class="muted" style="margin-top:10px">No gaps found.</div>`}
+  </div>`;
+}
+function govMarkdown(it){
+  const c=compute(it),g=it.gov||{};
+  return `# Governance card: ${it.name}\n\n| Field | Value |\n|---|---|\n| Purpose | ${g.purpose||"To be completed"} |\n| Pattern | ${c.pattern} |\n| Systems and data | ${it.systems}${it.customerData?"; customer personal data":""} |\n| Risk tier | Tier ${c.tier} |\n| Human approval | ${it.humanApproval?"Yes":"No"} |\n| Failure handling | ${g.failureHandling||"To be completed"} |\n| Monitoring plan | ${g.monitoring||"To be completed"} |\n| Estimated value | ${money(c.fin.net)} net per year, payback ${pay(c.fin.payback)} (illustrative) |\n| Business owner | ${it.submitter} |\n| Review cadence | ${c.tier===1?"Quarterly":c.tier===2?"Semi-annual":"Annual"} |\n\nPriority ${c.priority} (value ${c.value}, feasibility ${c.feas}). Generated ${new Date().toLocaleDateString()} by the Agentic AI Intake Portal demo.\n`;
+}
+
+/* ---------- project charter ---------- */
+const PHASES = ["Discovery","Design","Build","Test and UAT","Go-live","Hypercare"];
+const PHASE_WEEKS = {
+  "Existing GenAI tool":[1,1,1,1,1,2],"Workflow automation":[1,2,3,2,1,2],"RPA":[2,2,4,2,1,4],
+  "IDP":[2,3,6,3,1,4],"AI-powered tool":[2,2,4,2,1,2],"Agent":[3,3,8,4,1,6]
+};
+const PHASE_NOTE = {
+  "Existing GenAI tool":"Build means writing and testing the shared prompt or Copilot agent; Test covers a pilot group.",
+  "Workflow automation":"Build covers the approval flow, routing rules and notifications.",
+  "RPA":"Build covers bot development; Hypercare watches bot exceptions closely.",
+  "IDP":"Design includes collecting sample documents; Test includes accuracy sampling.",
+  "AI-powered tool":"Build covers the app and its AI step; Test includes consistency checks across users.",
+  "Agent":"Design includes guardrails and hand-off rules; Test includes red-teaming and a shadow run beside the current team."
+};
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmtDate(d){return d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+function charterStart(){const d=addDays(new Date(),14);const wd=d.getDay();return addDays(d,(8-wd)%7)}
+function lcName(n){return /^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n}
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseISO(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function ensureCharter(it){
+  if(!it.charter){const at=new Date().toISOString();it.charter={version:"0.1",state:"Draft",ov:{},log:[{version:"0.1",at,change:"Draft generated automatically from the intake submission.",reason:"Use case approved"}]};save()}
+  return it.charter;
+}
+function charterDefaults(it,c){
+  const sys=sysList(it.systems);
+  const freed=c.hours*(c.fin.share/100);
+  const stake=[["Executive sponsor",`${it.submitter} leadership`],["Business owner",it.submitter],["Delivery lead","Agentic AI Delivery team"]];
+  sys.forEach(x=>stake.push(["System owner",`${x} owner`]));
+  if(c.tier===1||c.pattern==="Agent") stake.push(["Model Risk Management","Independent review before build and at go-live"]);
+  if(it.customerData) stake.push(["Privacy and Compliance","Approves use of customer personal data"]);
+  if(it.writesSOR) stake.push(["Information Security","Reviews access to systems of record"]);
+  if(it.customerFacing) stake.push(["Customer Experience","Reviews anything customers will see"]);
+  const measures=[`Free about ${fmt(freed)} hours a month of manual work (${c.fin.share}% of ${fmt(c.hours)} hours in scope).`,`Deliver ${money(c.fin.net)} net benefit a year, recovering the ${money(c.fin.build)} build cost in ${pay(c.fin.payback)}.`];
+  const pm={"IDP":"Field extraction accuracy of 95% or higher on sampled documents.","RPA":"Bot success rate above 98%, with every exception routed to a person.","Agent":"Human override rate and rework rate reported weekly; target agreed in Design.","Workflow automation":"Approval cycle time cut by half.","Existing GenAI tool":"Adoption by the target users, with time saved confirmed in a monthly pulse check.","AI-powered tool":"Consistent outputs across users, measured by sampling results each month."}[c.pattern];
+  if(pm) measures.push(pm);
+  if(it.errorRate==="high") measures.push("Error and rework rate reduced from high to low.");
+  if(it.avoidableLosses) measures.push(`Avoidable losses of ${money(it.avoidableLosses)} a year reduced, after the triage team confirms the baseline.`);
+  const inScope=[`The ${lcName(it.name)} process as described, about ${fmt(it.volume)} items a month`,...sys,`Training and handover for ${it.submitter}`];
+  const outScope=["Changes to the underlying policy or approval limits","Systems not listed in scope","Replacing or upgrading the systems listed"];
+  if(it.moneyDecision) outScope.push("Automated final decisions on money or credit");
+  return {inScope,outScope,stake,measures,weeks:(PHASE_WEEKS[c.pattern]||PHASE_WEEKS.Agent).slice(),start:isoDate(charterStart())};
+}
+function charterEffective(it,c){
+  const def=charterDefaults(it,c), ov=(it.charter&&it.charter.ov)||{};
+  const pick=k=>ov[k]!==undefined?ov[k]:def[k];
+  return {inScope:pick("inScope"),outScope:pick("outScope"),stake:pick("stake"),measures:pick("measures"),weeks:pick("weeks"),start:pick("start"),edited:(it.charter&&it.charter.edited)||[]};
+}
+function goLive(e){let d=parseISO(e.start)||charterStart();for(let i=0;i<5;i++)d=addDays(d,e.weeks[i]*7);return d}
+function charterData(it,c){
+  const e=charterEffective(it,c);
+  const risks=[];
+  if(c.tier===1) risks.push("Tier 1: model risk review is required before build and again before go-live.");
+  if(it.customerFacing) risks.push("Customer-facing output: a person reviews anything sent to customers until accuracy targets are met.");
+  if(it.moneyDecision) risks.push("Decisions on money or credit stay with a person; the solution recommends only.");
+  if(it.customerData) risks.push("Customer personal data: access limited to the systems listed, with logging.");
+  if(it.writesSOR) risks.push(it.humanApproval?"Changes to systems of record need a person to approve them.":"Writes to a system of record without approval: an approval step must be added in Design.");
+  if(["Agent","AI-powered tool","Existing GenAI tool"].includes(c.pattern)) risks.push("Prompts, model versions and outputs are logged for audit.");
+  const open=c.flags.filter(f=>!/Customer-facing agent/.test(f));
+  if(it.ai&&it.ai.questions) it.ai.questions.forEach(q=>open.push(q));
+  const start=parseISO(e.start)||charterStart(); let d=new Date(start);
+  const plan=PHASES.map((ph,i)=>{d=addDays(d,e.weeks[i]*7);return [ph,e.weeks[i],fmtDate(d)]});
+  const nm={"IDP":"Intelligent Document Processing","RPA":"an RPA bot","Agent":"an AI agent","Existing GenAI tool":"an existing approved GenAI tool","Workflow automation":"workflow automation","AI-powered tool":"a purpose-built AI-powered tool"}[c.pattern];
+  const summary = it.charterSummary ? it.charterSummary.text : `${it.submitter} will address the ${lcName(it.name)} process with ${nm}. The work covers ${fmt(c.hours)} hours a month of manual effort and is estimated to return ${money(c.fin.net)} a year. As a Tier ${c.tier} use case it follows the ${c.tier===1?"enhanced":c.tier===2?"standard":"light"} governance path.`;
+  return Object.assign(e,{risks,open,plan,startDate:start,summary,total:e.weeks.reduce((a,b)=>a+b,0)});
+}
+function chStateBadge(ch){
+  const cls=ch.state==="Agreed"?"t3":ch.state==="Change pending"?"t2":"st";
+  const lab=ch.state==="Agreed"?"Agreed baseline":ch.state==="Change pending"?"Change pending approval":"Draft";
+  return `<span class="badge ${cls}">Version ${esc(ch.version)} · ${lab}</span>`;
+}
+function edTag(d,k){return d.edited.includes(k)?' <span class="badge aib" style="background:#E8EEF6;color:var(--navy2)">Updated</span>':""}
+function charterHTML(it,c){
+  const ch=ensureCharter(it), d=charterData(it,c);
+  const ref="AIC-"+String(state.items.indexOf(it)+101);
+  const agreed=[...ch.log].reverse().find(l=>/^Agreed/.test(l.change));
+  const timelineTitle = ch.state==="Draft"?"7. Indicative timeline":"7. Timeline";
+  return `<div class="charter" id="charterDoc">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="muted" style="font-size:12px">PROJECT CHARTER · ${ref}</div>${chStateBadge(ch)}</div>
+    <h1>${esc(it.name)}</h1>
+    <div class="meta"><div><span>Line of business</span>${esc(it.lob)}</div><div><span>Business owner</span>${esc(it.submitter)}</div><div><span>Project status</span>${esc(it.status)}</div><div><span>Prepared</span>${fmtDate(new Date())}</div><div><span>Pattern</span>${esc(c.pattern)}</div><div><span>Risk tier</span>Tier ${c.tier}</div><div><span>Priority</span>${c.priority} / 25</div><div><span>Target go-live</span>${fmtDate(goLive(d))}</div></div>
+    <h2>1. Executive summary</h2><p style="margin:4px 0">${esc(d.summary)}</p>${it.charterSummary?`<div class="muted" style="font-size:12px">Drafted by the in-browser AI model from the submission. Review before sending.</div>`:""}
+    <h2>2. Problem statement</h2><p style="margin:4px 0">${esc(it.description)}</p>
+    <h2>3. Objectives and success measures${edTag(d,"measures")}</h2><ul>${d.measures.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
+    <h2>4. Scope${edTag(d,"inScope")||edTag(d,"outScope")}</h2><table><tr><th style="width:50%">In scope</th><th>Out of scope</th></tr><tr><td><ul>${d.inScope.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></td><td><ul>${d.outScope.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></td></tr></table>
+    <h2>5. Solution approach</h2><p style="margin:4px 0"><b>${esc(c.pattern)}.</b> ${esc(c.pr.join(". "))}.</p>
+    <h2>6. Business case</h2><table>
+      <tr><td>Labor savings: ${fmt(c.hours)} hrs/month × 12 × $${c.fin.rate}/hr × ${c.fin.share}% freed</td><td class="n">${money(c.fin.labor)}</td></tr>
+      <tr><td>Avoidable losses (submitter estimate)</td><td class="n">${money(c.fin.losses)}</td></tr>
+      <tr><td>Running cost per year</td><td class="n">-${money(c.fin.run)}</td></tr>
+      <tr><th>Net benefit per year</th><th class="n" style="text-align:right">${money(c.fin.net)}</th></tr>
+      <tr><td>One-time build cost</td><td class="n">${money(c.fin.build)}</td></tr>
+      <tr><th>Payback</th><th style="text-align:right">${pay(c.fin.payback)}</th></tr></table>
+      <div class="muted" style="font-size:12px">Illustrative estimate from the intake portal's assumptions. Finance confirms before funding.</div>
+    <h2>${timelineTitle}${edTag(d,"weeks")||edTag(d,"start")}</h2><table><tr><th>Phase</th><th>Weeks</th><th>Target end</th></tr>${d.plan.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join("")}<tr><th>Total</th><th>${d.total}</th><th>Start ${fmtDate(d.startDate)}</th></tr></table>
+      <div class="muted" style="font-size:12px">${d.edited.includes("weeks")||d.edited.includes("start")?"Dates updated by the delivery team after kickoff.":`Typical durations for ${/^([AEIOU]|RPA)/.test(c.pattern)?"an":"a"} ${esc(c.pattern)} build, to be confirmed at kickoff. ${esc(PHASE_NOTE[c.pattern]||"")}`}</div>
+    <h2>8. Stakeholders${edTag(d,"stake")}</h2><table><tr><th style="width:38%">Role</th><th>Who</th></tr>${d.stake.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
+    <h2>9. Risks and controls</h2>${d.risks.length?`<ul>${d.risks.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="muted">No specific risks beyond the standard delivery controls.</p>`}
+      <p style="margin:6px 0 0">Review cadence after go-live: <b>${c.tier===1?"quarterly":c.tier===2?"semi-annual":"annual"}</b>.</p>
+    <h2>10. Open items</h2>${d.open.length?`<ul>${d.open.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:`<p class="muted">None.</p>`}
+    <h2>11. Approval</h2>${ch.state==="Agreed"?`<p style="margin:4px 0">Version ${esc(ch.version)} was agreed by the sponsor on ${fmtDate(new Date(agreed?agreed.at:Date.now()))}. Changes to scope or dates now go through change control.</p>`:ch.state==="Change pending"?`<p style="margin:4px 0">Version ${esc(ch.version)} changes the agreed baseline and is waiting for sponsor approval.</p>`:`<p style="margin:4px 0">Draft for review. Approving this charter confirms the scope, business case and success measures above.</p>`}
+    <div class="sign"><div>Executive sponsor, ${esc(it.submitter)}</div><div>Agentic AI Delivery lead</div>${c.tier===1?"<div>Model Risk Management</div>":""}</div>
+    <div class="muted" style="font-size:12px;margin-top:8px">In production, sponsor approval would be collected through an email workflow. In this demo, "Mark as agreed" stands in for that step.</div>
+    <h2>12. Version history</h2><table><tr><th style="width:70px">Version</th><th style="width:120px">Date</th><th>Change</th><th style="width:28%">Reason</th></tr>${[...ch.log].reverse().map(l=>`<tr><td>${esc(l.version)}</td><td>${fmtDate(new Date(l.at))}</td><td>${esc(l.change)}</td><td>${esc(l.reason||"")}</td></tr>`).join("")}</table>
+  </div>`;
+}
+let chEdit=false;
+function charterEditForm(it,c){
+  const ch=ensureCharter(it), e=charterEffective(it,c);
+  const needReason = ch.state!=="Draft";
+  return `<div class="card" style="border-color:#9CC9F5">
+    <h3>${ch.state==="Draft"?"Edit draft charter":"Request a change to the agreed charter"}</h3>
+    <div class="muted">${ch.state==="Draft"?"Update the charter with what was agreed at kickoff. The draft stays editable until it is marked as agreed.":"The agreed baseline is version "+esc(ch.version)+". Saving creates a new version that needs sponsor approval."}</div>
+    <div class="row"><div class="grow"><label class="f">In scope (one item per line)</label><textarea id="edIn" style="min-height:120px">${esc(e.inScope.join("\n"))}</textarea><div class="err" id="e_edIn"></div></div>
+    <div class="grow"><label class="f">Out of scope (one item per line)</label><textarea id="edOut" style="min-height:120px">${esc(e.outScope.join("\n"))}</textarea></div></div>
+    <label class="f">Objectives and success measures (one per line)</label><textarea id="edMeas" style="min-height:100px">${esc(e.measures.join("\n"))}</textarea><div class="err" id="e_edMeas"></div>
+    <div class="row" style="align-items:flex-end"><div style="min-width:180px"><label class="f">Start date</label><input type="date" id="edStart" value="${esc(e.start)}"><div class="err" id="e_edStart"></div></div>
+    ${PHASES.map((p,i)=>`<div style="width:110px"><label class="f">${p} (wks)</label><input type="number" min="0" max="52" data-wk="${i}" value="${e.weeks[i]}"></div>`).join("")}</div><div class="err" id="e_edWeeks"></div>
+    <label class="f">Stakeholders (one per line, as Role: Name)</label><textarea id="edStake" style="min-height:120px">${esc(e.stake.map(s=>s[0]+": "+s[1]).join("\n"))}</textarea><div class="err" id="e_edStake"></div>
+    <label class="f">Reason for change${needReason?"":" (optional)"}</label><input type="text" id="edReason" placeholder="${needReason?"e.g. Sponsor added the CRM integration after the design session":"e.g. Updated after kickoff on Dec 3"}"><div class="err" id="e_edReason"></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="edSave">Save ${ch.state==="Draft"?"draft":"change"}</button><button class="btn sec" id="edCancel">Cancel</button></div>
+  </div>`;
+}
+function diffCharter(a,b){
+  const out=[];
+  const listDiff=(x,y,label)=>{const add=y.filter(v=>!x.includes(v)).length, rem=x.filter(v=>!y.includes(v)).length;if(add||rem)out.push(`${label}: ${add?add+" added":""}${add&&rem?", ":""}${rem?rem+" removed":""}`)};
+  listDiff(a.inScope,b.inScope,"In scope");listDiff(a.outScope,b.outScope,"Out of scope");listDiff(a.measures,b.measures,"Success measures");
+  listDiff(a.stake.map(s=>s.join(": ")),b.stake.map(s=>s.join(": ")),"Stakeholders");
+  if(a.start!==b.start) out.push(`Start date moved from ${fmtDate(parseISO(a.start))} to ${fmtDate(parseISO(b.start))}`);
+  const ga=goLive(a), gb=goLive(b);
+  if(ga.getTime()!==gb.getTime()) out.push(`Go-live moved from ${fmtDate(ga)} to ${fmtDate(gb)}`);
+  else if(a.weeks.join()!==b.weeks.join()) out.push("Phase durations adjusted, go-live unchanged");
+  return out;
+}
+function bumpMinor(v){const [a,b]=v.split(".").map(Number);return a+"."+(b+1)}
+function renderCharters(){
+  const el=scored().filter(r=>CHARTER_STATUSES.includes(r.status)).sort((a,b)=>b.c.priority-a.c.priority);
+  if(!el.length) return `<div class="card empty">No approved use cases yet. Set a use case's status to Approved in its detail page and its charter will appear here.</div>`;
+  if(!el.some(r=>r.id===charterId)){charterId=el[0].id;chEdit=false}
+  const it=state.items.find(i=>i.id===charterId), c=compute(it), ch=ensureCharter(it);
+  return `<div class="card"><h2>Project charters</h2><div class="muted">A draft charter is generated from the intake data when a use case is approved. The delivery team then updates scope, dates and owners after kickoff, marks the charter as agreed, and logs any later change as a new version.</div></div>
+  <div class="chlayout">
+    <div class="chlist">${el.map(r=>{const rc=r.charter||{version:"0.1",state:"Draft"};return `<button data-ch="${r.id}" class="${r.id===charterId?"on":""}"><b>${esc(r.name)}</b><div class="muted">${esc(r.status)} · ${esc(r.c.pattern)}</div><div class="muted">Charter v${esc(rc.version)} · ${esc(rc.state)}</div></button>`}).join("")}</div>
+    <div>
+      ${chEdit?charterEditForm(it,c):`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn sm" id="chEditBtn">${ch.state==="Draft"?"Edit charter":"Request change"}</button>
+        ${ch.state!=="Agreed"?`<button class="btn sm" id="chAgree" style="background:var(--teal);border-color:var(--teal)">Mark as agreed</button>`:""}
+        ${aiButton("chSummaryBtn", it.charterSummary?"Redraft summary with AI":"Draft summary with AI")}
+        <button class="btn sm sec" id="chDownload">Download charter</button>
+        <button class="btn sm sec" id="chCopy">Copy text</button>
+        <button class="btn sm sec" id="chOpenItem">Open use case</button>
+      </div>${aiStatusLine()}`}
+      ${charterHTML(it,c)}
+    </div>
+  </div>`;
+}
+async function aiCharterSummary(it){
+  const c=compute(it);
+  const sys="You write the executive summary of a project charter at a bank. Plain business English, 3 sentences, no hype. Do not invent numbers: use only the figures given. Reply with one JSON object: {\"summary\": \"...\"}.";
+  const user=`Project: ${it.name}\nBusiness owner: ${it.submitter}\nProblem: ${it.description}\nSolution pattern: ${c.pattern}\nRisk tier: ${c.tier}\nHours of manual work in scope per month: ${fmt(c.hours)}\nEstimated net benefit per year: ${money(c.fin.net)}\nPayback: ${pay(c.fin.payback)}`;
+  const out=await askJSON(sys,user,300);
+  if(!out||!out.summary) throw new Error("The model reply was not usable");
+  return {text:cleanStr(out.summary,700),at:new Date().toISOString()};
+}
+function bindCharters(){
+  document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{charterId=b.dataset.ch;chEdit=false;render()});
+  const it=state.items.find(i=>i.id===charterId); if(!it) return;
+  const c=compute(it), ch=ensureCharter(it);
+  const eb=$("#chEditBtn"); if(eb) eb.onclick=()=>{chEdit=true;render()};
+  const ag=$("#chAgree"); if(ag) ag.onclick=()=>{
+    if(!ag.dataset.armed){ag.dataset.armed="1";ag.textContent="Click again to confirm sponsor approval";return}
+    if(ch.version.startsWith("0.")) ch.version="1.0";
+    const snap=charterEffective(it,c); ch.ov={inScope:snap.inScope,outScope:snap.outScope,stake:snap.stake,measures:snap.measures,weeks:snap.weeks,start:snap.start};
+    ch.state="Agreed"; ch.log.push({version:ch.version,at:new Date().toISOString(),change:"Agreed by the sponsor (simulated). This version is now the baseline.",reason:""});
+    save(); toast(`Charter version ${ch.version} agreed`); render();
+  };
+  const cn=$("#edCancel"); if(cn) cn.onclick=()=>{chEdit=false;render()};
+  const sv=$("#edSave"); if(sv) sv.onclick=()=>{
+    document.querySelectorAll(".err").forEach(x=>x.textContent="");
+    const lines=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean);
+    const inScope=lines("#edIn"), outScope=lines("#edOut"), measures=lines("#edMeas");
+    const stakeRaw=lines("#edStake"), start=$("#edStart").value, reason=$("#edReason").value.trim();
+    const weeks=[...document.querySelectorAll("[data-wk]")].map(x=>Number(x.value));
+    let ok=true; const err=(id,m)=>{$("#e_"+id).textContent=m;ok=false};
+    if(!inScope.length) err("edIn","List at least one in-scope item.");
+    if(!measures.length) err("edMeas","List at least one success measure.");
+    if(!parseISO(start)) err("edStart","Pick a start date.");
+    if(weeks.some(w=>!Number.isInteger(w)||w<0||w>52)) err("edWeeks","Each phase needs a whole number of weeks from 0 to 52.");
+    const stake=stakeRaw.map(l=>{const i=l.indexOf(":");return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:null});
+    if(!stake.length||stake.some(s=>!s||!s[0]||!s[1])) err("edStake","Write each line as Role: Name.");
+    if(ch.state!=="Draft" && !reason) err("edReason","Explain why the agreed charter is changing.");
+    if(!ok) return;
+    const before=charterEffective(it,c);
+    const after={inScope,outScope,measures,stake,start,weeks};
+    const changes=diffCharter(before,after);
+    if(!changes.length){toast("Nothing changed");return}
+    const changedKeys=Object.keys(after).filter(k=>JSON.stringify(after[k])!==JSON.stringify(before[k]));
+    ch.ov=after; ch.edited=[...new Set([...(ch.edited||[]),...changedKeys])];
+    if(ch.state==="Agreed"){ch.version=bumpMinor(ch.version);ch.state="Change pending"}
+    else if(ch.state==="Draft"){ch.version=bumpMinor(ch.version)}
+    ch.log.push({version:ch.version,at:new Date().toISOString(),change:changes.join(". ")+".",reason});
+    save(); chEdit=false; toast(ch.state==="Change pending"?`Version ${ch.version} saved and waiting for sponsor approval`:`Draft version ${ch.version} saved`); render();
+  };
+  const sb=$("#chSummaryBtn"); if(sb) sb.onclick=async()=>{
+    if(AI.status!=="ready"){const ok=await loadModel();if(!ok)return}
+    aiBusy=true;render();
+    try{it.charterSummary=await aiCharterSummary(it);save()}catch(e){toast("AI summary failed: "+e.message)}
+    aiBusy=false;render();
+  };
+  const oi=$("#chOpenItem"); if(oi) oi.onclick=()=>setView("detail",it.id);
+  const cp=$("#chCopy"); if(cp) cp.onclick=async()=>{try{await navigator.clipboard.writeText($("#charterDoc").innerText);toast("Charter text copied")}catch(e){toast("Copy was blocked by the browser")}};
+  const dl=$("#chDownload"); if(dl) dl.onclick=()=>{
+    const css=[...document.styleSheets[0].cssRules].map(r=>r.cssText).filter(t=>/\.charter|\.sign|\.muted|\.badge|\.t[123]|\.st|:root/.test(t)).join("\n");
+    const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project charter: ${esc(it.name)} v${esc(ch.version)}</title><style>${css}\nbody{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1C2430;margin:30px auto;max-width:860px}.charter{border:0}@media print{body{margin:0}}</style></head><body>${$("#charterDoc").outerHTML}</body></html>`;
+    downloadBlob(`project-charter-${it.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}-v${ch.version}.html`,html,"text/html");
+  };
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const w=state.weights.value;
+  const top=scored().sort((a,b)=>b.c.priority-a.c.priority).slice(0,5);
+  return `<div class="card"><h2>Scoring weights</h2><div class="muted">Shift the balance between value and feasibility. The backlog re-ranks immediately.</div>
+    <div class="row" style="align-items:center;margin-top:14px"><span style="width:110px">Feasibility <b id="wf">${100-w}%</b></span><input type="range" id="wSlider" min="0" max="100" value="${w}" style="flex:1"><span style="width:90px;text-align:right">Value <b id="wv">${w}%</b></span></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm sec" id="wReset">Reset to 50/50</button></div>
+    <h3 style="margin-top:18px">Top 5 at these weights</h3><ol id="top5" style="margin:0;padding-left:20px">${top.map(r=>`<li>${esc(r.name)} <span class="muted">(${r.c.priority})</span></li>`).join("")}</ol>
+  </div>
+  <div class="card"><h2>Financial assumptions</h2><div class="muted">Illustrative defaults, not real bank costs. Change them and every estimate and ranking updates.</div>
+    <h3 style="margin-top:16px">Loaded hourly cost by line of business</h3>
+    <div class="row">${LOB.map(l=>`<div style="min-width:150px;flex:1"><label class="f" style="margin-top:0">${esc(l)}</label><input type="number" min="0" data-rate="${esc(l)}" value="${state.fin.rates[l]}"></div>`).join("")}</div>
+    <h3 style="margin-top:18px">Cost and impact by pattern</h3>
+    <div class="tblwrap"><table class="bl"><thead><tr><th>Pattern</th><th>Build cost ($, one time)</th><th>Running cost ($ per year)</th><th>Share of hours freed (%)</th></tr></thead><tbody>
+    ${PATTERNS.filter(x=>!x.startsWith("Not")).map(pn=>{const v=state.fin.patterns[pn];return `<tr><td><b>${esc(pn)}</b></td>${["build","run","share"].map(f=>`<td><input type="number" min="0" ${f==="share"?'max="100"':""} data-pc="${esc(pn)}|${f}" value="${v[f]}" style="max-width:140px"></td>`).join("")}</tr>`}).join("")}
+    </tbody></table></div>
+    <div style="margin-top:10px"><button class="btn sm sec" id="finReset">Reset to defaults</button></div>
+  </div>
+  <div class="card"><h2>In-browser AI model</h2><div class="muted">Runs on this computer through WebGPU using WebLLM. No API key, and no data leaves the browser. The model suggests and explains; the rules make every decision.</div>
+    <label class="f">Model</label><select id="modelSel" ${AI.status==="ready"||AI.status==="loading"?"disabled":""}>${MODELS.map(m=>`<option value="${m.id}" ${state.model===m.id?"selected":""}>${m.label}</option>`).join("")}</select>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center">${AI.status==="ready"?`<span class="badge aib">Ready</span><button class="btn sm sec" id="unload">Unload</button>`:AI.status==="loading"?"":`<button class="btn ai" id="loadModel">Load model</button>`}<span class="muted">WebGPU: ${AI.gpu===null?"checking...":AI.gpu?"available":"not available"}</span></div>
+    ${AI.status==="loading"?`<div class="progress"><i style="width:${Math.round(AI.progress*100)}%"></i></div>`:""}<div class="muted aitext" style="margin-top:6px">${esc(AI.text)}</div>
+  </div>
+  <div class="card"><h2>Data</h2><div class="muted">Everything is saved in this browser only.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sec" id="expXlsx">Export backlog to Excel</button><button class="btn sec" id="expJson">Export JSON</button><button class="btn sec" id="impJson">Import JSON</button><button class="btn sec" id="reset">Reset to sample data</button></div>
+  </div>
+  <div class="card"><h2>How this would run in production</h2>
+    <ul class="r"><li>Front end behind the bank's single sign-on, or a Power Apps form for Microsoft-based banks.</li>
+    <li>Submissions in a shared database (Dataverse, a SharePoint list or SQL) so many teams can submit and one delivery team triages.</li>
+    <li>The same scoring and tier rules, versioned and reviewed like any other control.</li>
+    <li>The model call routed through the bank's approved AI gateway or Copilot Studio, with prompts and outputs logged for audit.</li></ul>
+  </div>`;
+}
+let dlCap; if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dlCap=d}).catch(()=>{dlCap=null})}
+async function downloadBlob(name,content,type){
+  const b = content instanceof Blob ? content : new Blob([content],{type});
+  if(dlCap){try{await dlCap.save({filename:name,data:b});return}catch(e){toast("Download was not saved");return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function exportRows(){return scored().sort((a,b)=>b.c.priority-a.c.priority).map((r,i)=>({Rank:i+1,"Use case":r.name,"Line of business":r.lob,Submitter:r.submitter,Status:r.status,Priority:r.c.priority,Value:r.c.value,Feasibility:r.c.feas,"Hours per month":Math.round(r.c.hours),"Net benefit per year ($)":Math.round(r.c.fin.net),"Build cost ($)":r.c.fin.build,"Payback (months)":isFinite(r.c.fin.payback)?Math.round(r.c.fin.payback*10)/10:"No payback",Pattern:r.c.pattern,"Risk tier":r.c.tier,Flags:r.c.flags.join(" "),Description:r.description}))}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function exportXlsx(){
+  const rows=exportRows();
+  try{
+    if(!window.XLSX) await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+    const ws=XLSX.utils.json_to_sheet(rows), wb=XLSX.utils.book_new();
+    ws["!cols"]=[{wch:6},{wch:34},{wch:18},{wch:24},{wch:11},{wch:9},{wch:7},{wch:11},{wch:14},{wch:20},{wch:14},{wch:16},{wch:22},{wch:9},{wch:50},{wch:60}];
+    XLSX.utils.book_append_sheet(wb,ws,"Backlog");
+    const buf=XLSX.write(wb,{type:"array",bookType:"xlsx"});
+    await downloadBlob("ai-intake-backlog.xlsx",new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  }catch(e){
+    const h=Object.keys(rows[0]||{}); const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+    downloadBlob("ai-intake-backlog.csv",[h.map(q).join(","),...rows.map(r=>h.map(k=>q(r[k])).join(","))].join("\n"),"text/csv");
+    toast("Excel library unavailable, saved as CSV instead");
+  }
+}
+
+/* ---------- events ---------- */
+function bind(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setView(b.dataset.go));
+  document.querySelectorAll("[data-open]").forEach(r=>r.onclick=()=>setView("detail",r.dataset.open));
+  document.querySelectorAll("[data-filter]").forEach(s=>s.onchange=()=>{filters[s.dataset.filter]=s.value;render()});
+  document.querySelectorAll("th[data-sort]").forEach(t=>t.onclick=()=>{const k=t.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="name"||k==="lob"||k==="status"||k==="tier"||k==="pattern"||k==="payback")?1:-1}render()});
+  if(view==="submit") bindSubmit();
+  if(view==="detail") bindDetail();
+  if(view==="settings") bindSettings();
+  if(view==="charters") bindCharters();
+}
+function bindSubmit(){
+  document.querySelectorAll("[data-d]").forEach(el=>{
+    const k=el.dataset.d;
+    const h=()=>{draft[k]=el.value;draft.aiFields=draft.aiFields.filter(x=>x!==k);const e=$("#e_"+k);if(e)e.textContent="";if(step>=1&&el.tagName==="SELECT")render()};
+    el.oninput = el.tagName==="SELECT"?null:()=>{draft[k]=el.value;draft.aiFields=draft.aiFields.filter(x=>x!==k);const e=$("#e_"+k);if(e)e.textContent=""};
+    el.onchange = h;
+  });
+  document.querySelectorAll(".yn input").forEach(r=>r.onchange=()=>{draft[r.name]=r.value==="true";draft.aiFields=draft.aiFields.filter(x=>x!==r.name);render()});
+  const nx=$("#next"); if(nx) nx.onclick=()=>{if(!validateStep())return; if(step<3){step++;render();window.scrollTo(0,0)} else submitDraft()};
+  const bk=$("#back"); if(bk) bk.onclick=()=>{step--;render()};
+  const cl=$("#clearDraft"); if(cl) cl.onclick=()=>{draft=newDraft();step=0;suggestions=null;render()};
+  const sb=$("#suggestBtn"); if(sb) sb.onclick=async()=>{
+    if(draft.description.trim().length<40){const e=$("#e_description");if(e)e.textContent="Write at least a few sentences first so the AI has something to read.";return}
+    if(AI.status!=="ready"){const ok=await loadModel();if(!ok)return}
+    aiBusy=true;render();
+    try{suggestions=await aiSuggestFields()}catch(e){suggestions=null;toast("AI suggestion failed: "+e.message)}
+    aiBusy=false;render();
+  };
+  const ap=k=>{draft[k]=suggestions[k];if(!draft.aiFields.includes(k))draft.aiFields.push(k);delete suggestions[k]};
+  document.querySelectorAll("[data-apply]").forEach(b=>b.onclick=()=>{ap(b.dataset.apply);render()});
+  const aa=$("#applyAll"); if(aa) aa.onclick=()=>{Object.keys(suggestions).forEach(ap);toast("Suggestions applied. Check them in the next steps.");render()};
+}
+function bindDetail(){
+  const it=state.items.find(i=>i.id===currentId); if(!it) return;
+  const ss=$("#statusSel"); if(ss) ss.onchange=()=>{it.status=ss.value;save();toast(CHARTER_STATUSES.includes(it.status)?"Status updated. Project charter is now available.":"Status updated");render()};
+  const oc=$("#openCharter"); if(oc) oc.onclick=()=>{charterId=it.id;setView("charters")};
+  const an=$("#addNote"); if(an) an.onclick=()=>{const t=$("#noteTxt").value.trim();if(!t){$("#e_note").textContent="Write a note first.";return}it.notes=it.notes||[];it.notes.push({text:t,at:new Date().toISOString()});save();render()};
+  const nt=$("#noteTxt"); if(nt) nt.oninput=()=>{$("#e_note").textContent=""};
+  const di=$("#delItem"); if(di) di.onclick=()=>{if(di.dataset.armed){state.items=state.items.filter(x=>x.id!==it.id);currentId=null;save();toast("Use case deleted");setView("backlog")}else{di.dataset.armed="1";di.textContent="Click again to delete"}};
+  const ex=$("#explainBtn"); if(ex) ex.onclick=async()=>{
+    if(AI.status!=="ready"){const ok=await loadModel();if(!ok)return}
+    aiBusy=true;render();
+    try{it.ai=await aiExplain(it);save()}catch(e){toast("AI explanation failed: "+e.message)}
+    aiBusy=false;render();
+  };
+  const dg=$("#draftGov"); if(dg) dg.onclick=async()=>{
+    let g={purpose:it.description.split(/(?<=\.)\s/)[0],failureHandling:"",monitoring:"",ai:false};
+    if(AI.status==="ready"){dg.disabled=true;dg.textContent="Drafting...";try{g=await aiGovernance(it)}catch(e){toast("AI draft failed, used the template: "+e.message)}}
+    it.gov=g;save();render();
+  };
+  const eg=$("#exportGov"); if(eg) eg.onclick=()=>downloadBlob(`governance-card-${it.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.md`,govMarkdown(it),"text/markdown");
+}
+function bindSettings(){
+  const s=$("#wSlider"); if(s) s.oninput=()=>{state.weights.value=+s.value;$("#wv").textContent=s.value+"%";$("#wf").textContent=(100-s.value)+"%";
+    $("#top5").innerHTML=scored().sort((a,b)=>b.c.priority-a.c.priority).slice(0,5).map(r=>`<li>${esc(r.name)} <span class="muted">(${r.c.priority})</span></li>`).join("");save()};
+  const refreshTop=()=>{const t=$("#top5");if(t)t.innerHTML=scored().sort((a,b)=>b.c.priority-a.c.priority).slice(0,5).map(r=>`<li>${esc(r.name)} <span class="muted">(${r.c.priority})</span></li>`).join("")};
+  document.querySelectorAll("[data-rate]").forEach(el=>el.onchange=()=>{const v=Number(el.value);if(!(v>=0)){el.value=state.fin.rates[el.dataset.rate];return}state.fin.rates[el.dataset.rate]=v;save();refreshTop();toast("Hourly cost updated")});
+  document.querySelectorAll("[data-pc]").forEach(el=>el.onchange=()=>{const [pn,f]=el.dataset.pc.split("|");let v=Number(el.value);if(!(v>=0)){el.value=state.fin.patterns[pn][f];return}if(f==="share")v=Math.min(100,v);el.value=v;state.fin.patterns[pn][f]=v;save();refreshTop();toast("Assumption updated")});
+  const fr=$("#finReset"); if(fr) fr.onclick=()=>{state.fin=JSON.parse(JSON.stringify(DEFAULT_FIN));save();render();toast("Financial assumptions reset")};
+  const wr=$("#wReset"); if(wr) wr.onclick=()=>{state.weights.value=50;save();render()};
+  const ms=$("#modelSel"); if(ms) ms.onchange=()=>{state.model=ms.value;save()};
+  const lm=$("#loadModel"); if(lm) lm.onclick=()=>loadModel();
+  const ul=$("#unload"); if(ul) ul.onclick=async()=>{try{await AI.engine.unload()}catch(e){}AI.engine=null;AI.status="idle";AI.text="";setAIPill();render()};
+  $("#expXlsx").onclick=exportXlsx;
+  $("#expJson").onclick=()=>downloadBlob("ai-intake-backlog.json",JSON.stringify({version:1,exported:new Date().toISOString(),items:state.items},null,2),"application/json");
+  $("#impJson").onclick=()=>$("#importFile").click();
+  const rs=$("#reset"); rs.onclick=()=>{if(rs.dataset.armed){resetSample(true);render()}else{rs.dataset.armed="1";rs.textContent="Click again to replace all data"}};
+}
+$("#importFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader(); rd.onload=()=>{
+    const d=parseJSON(rd.result); const items=d&&(Array.isArray(d)?d:d.items);
+    if(!Array.isArray(items)||!items.every(i=>i&&i.name&&i.description)){toast("That file is not a backlog export");return}
+    state.items=items.map(i=>Object.assign({notes:[],ai:null,gov:null,status:"Submitted"},i,{id:i.id||uid()})); save(); toast(`Imported ${items.length} use cases`); setView("backlog");
+  }; rd.readAsText(f); e.target.value="";
+};
+document.querySelectorAll("#nav button[data-v]").forEach(b=>b.onclick=()=>{if(b.dataset.v==="submit"&&!draft){draft=newDraft();step=0}setView(b.dataset.v)});
+$("#aiPill").onclick=()=>setView("settings");
+
+load(); draft=newDraft(); step=0; setView("submit"); checkGPU().then(()=>{if(view==="settings")render()});
+window.__portal={compute,state,SEED};
+</script>
+</body>
+</html>
